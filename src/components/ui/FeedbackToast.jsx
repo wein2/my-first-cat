@@ -1,7 +1,9 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 
 /**
  * Feedback Toast
+ * - Rendered through React portal into document.body with z-[1100] (above modals)
  * - Auto-hides after 2500ms
  * - Success: bg-sage with text-cocoa
  * - Retry: bg-pink with text-cocoa
@@ -28,8 +30,8 @@ export function FeedbackToast({
       ? 'bg-sage text-cocoa border-cocoa/20'
       : 'bg-pink text-cocoa border-cocoa/20';
 
-  return (
-    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm pointer-events-none">
+  const content = (
+    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[1100] w-[90%] max-w-sm pointer-events-none">
       <div
         role="status"
         aria-live="polite"
@@ -39,4 +41,6 @@ export function FeedbackToast({
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(content, document.body) : content;
 }

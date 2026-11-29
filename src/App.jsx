@@ -10,6 +10,7 @@ import DevPlayground from './dev/DevPlayground.jsx';
 import Chapter1Meet from './chapters/Chapter1Meet.jsx';
 import Chapter2Shopping from './chapters/Chapter2Shopping.jsx';
 import Chapter3Home from './chapters/Chapter3Home.jsx';
+import Chapter4Day from './chapters/Chapter4Day.jsx';
 
 export default function App() {
   // Check for ?dev=1 query parameter
@@ -51,7 +52,7 @@ function GameShell() {
 
       {/* Main Chapter Content */}
       <main className={`flex-1 flex flex-col transition-opacity duration-300 motion-reduce:transition-none ${
-        isFinished || currentChapterId > 3 ? 'justify-center p-4' : ''
+        isFinished || currentChapterId > 4 ? 'justify-center p-4' : ''
       }`}>
         {!isFinished ? (
           currentChapterId === 1 ? (
@@ -60,6 +61,8 @@ function GameShell() {
             <Chapter2Shopping />
           ) : currentChapterId === 3 ? (
             <Chapter3Home />
+          ) : currentChapterId === 4 ? (
+            <Chapter4Day />
           ) : (
             <div className="space-y-6 text-center">
               {/* Chapter Card */}

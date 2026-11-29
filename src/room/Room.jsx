@@ -35,10 +35,14 @@ export default function Room({
   onArrive,
   onAutoReact,
   onLeavePoint,
+  onCatTap,
   catRef,
   catName = 'Mochi',
   children,
   className = '',
+  activeObjectId = null,
+  objectPositions = {},
+  dimmed = false,
 }) {
   const objectsRef = useRef(objects);
   objectsRef.current = objects;
@@ -161,7 +165,7 @@ export default function Room({
 
   return (
     <div
-      className={`relative aspect-[3/4] w-full max-w-md mx-auto overflow-hidden rounded-3xl border-4 border-cocoa/20 shadow-xl bg-cream select-none ${className}`}
+      className={`relative aspect-[3/4] w-full max-w-md mx-auto overflow-hidden rounded-3xl border-4 border-cocoa/20 shadow-xl bg-cream select-none isolate ${className}`}
       aria-label="Kitten room"
     >
       {/* 1. ROOM BACKGROUND (Back wall top 45% + Baseboard + Floor bottom 55%) */}
@@ -236,25 +240,52 @@ export default function Room({
         </div>
       </div>
 
-      {/* 2. ROOM OBJECTS (Rendered with % positions and z-index by y) */}
-      {ROOM_OBJECTS.map((obj) => (
+      {/* Dimming overlay when quiet/bed prep is active */}
+      {dimmed && (
         <div
-          key={obj.id}
-          className="absolute"
-          style={{
-            left: `${obj.x}%`,
-            top: `${obj.y}%`,
-            width: `${obj.w}%`,
-            transform: 'translate(-50%, -50%)',
-            zIndex: Math.round(obj.y),
-          }}
-        >
-          {renderObjectComponent(obj)}
-        </div>
-      ))}
+          className="absolute inset-0 bg-[#3A2D3C]/25 pointer-events-none transition-opacity duration-500 z-10"
+          aria-hidden="true"
+        />
+      )}
+
+      {/* 2. ROOM OBJECTS (Rendered with % positions and z-index by y) */}
+      {ROOM_OBJECTS.map((obj) => {
+        const isTarget = activeObjectId === obj.id;
+        const posX = objectPositions[obj.id]?.x ?? obj.x;
+        const posY = objectPositions[obj.id]?.y ?? obj.y;
+
+        // Raise current mission target above the cat so its tap area is never obstructed
+        const objZIndex = isTarget
+          ? Math.max(Math.round(posY), Math.round(cat.state.y) + 30)
+          : Math.round(posY);
+
+        return (
+          <div
+            key={obj.id}
+            className="absolute flex items-center justify-center"
+            style={{
+              left: `${posX}%`,
+              top: `${posY}%`,
+              width: `${obj.w}%`,
+              transform: 'translate(-50%, -50%)',
+              transition: obj.id === 'toy' ? 'left 300ms ease-out, top 300ms ease-out' : undefined,
+              zIndex: objZIndex,
+            }}
+          >
+            {/* Gentle pulsing glow/ring for current mission target (none under reduced motion) */}
+            {isTarget && (
+              <div
+                className="absolute -inset-2.5 rounded-full pointer-events-none border-2 border-ginger/80 shadow-[0_0_12px_rgba(233,174,114,0.6)] hidden motion-safe:block motion-safe:animate-pulse z-0"
+                aria-hidden="true"
+              />
+            )}
+            {renderObjectComponent(obj)}
+          </div>
+        );
+      })}
 
       {/* 3. CAT ACTOR */}
-      <CatActor cat={cat} />
+      <CatActor cat={cat} onCatTap={onCatTap} />
 
       {/* 4. OVERLAYS / CHILDREN */}
       {children && (

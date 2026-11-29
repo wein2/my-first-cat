@@ -16,6 +16,7 @@ export default function Kitten({
   size = 160,
   mood,
   className = '',
+  onKittenClick,
 }) {
   const effectiveMood = mood || behavior;
   const isSleeping = behavior === 'sleeping';
@@ -36,7 +37,7 @@ export default function Kitten({
       viewBox="0 0 200 200"
       width={size}
       height={size}
-      className={`kitten kitten--${behavior} select-none overflow-visible ${className}`}
+      className={`kitten kitten--${behavior} select-none overflow-visible pointer-events-none ${className}`}
       xmlns="http://www.w3.org/2000/svg"
       aria-label={`Kitten feeling ${behavior}`}
       role="img"
@@ -50,46 +51,48 @@ export default function Kitten({
         </radialGradient>
       </defs>
 
-      {isSleeping ? (
-        <CurledSleepingKitten
-          GINGER={GINGER}
-          GINGER_DARK={GINGER_DARK}
-          CREAM={CREAM}
-          PINK={PINK}
-          COCOA={COCOA}
-          TABBY={TABBY}
-        />
-      ) : isHiding ? (
-        <CurledHidingKitten
-          GINGER={GINGER}
-          GINGER_DARK={GINGER_DARK}
-          CREAM={CREAM}
-          PINK={PINK}
-          COCOA={COCOA}
-          TABBY={TABBY}
-        />
-      ) : isScratching ? (
-        <ScratchingKitten
-          GINGER={GINGER}
-          GINGER_DARK={GINGER_DARK}
-          CREAM={CREAM}
-          PINK={PINK}
-          COCOA={COCOA}
-          TABBY={TABBY}
-        />
-      ) : (
-        <StandardKitten
-          behavior={behavior}
-          effectiveMood={effectiveMood}
-          GINGER={GINGER}
-          GINGER_DARK={GINGER_DARK}
-          CREAM={CREAM}
-          PINK={PINK}
-          COCOA={COCOA}
-          TABBY={TABBY}
-          MOUTH_INTERIOR={MOUTH_INTERIOR}
-        />
-      )}
+      <g className="pointer-events-auto cursor-pointer" onClick={onKittenClick}>
+        {isSleeping ? (
+          <CurledSleepingKitten
+            GINGER={GINGER}
+            GINGER_DARK={GINGER_DARK}
+            CREAM={CREAM}
+            PINK={PINK}
+            COCOA={COCOA}
+            TABBY={TABBY}
+          />
+        ) : isHiding ? (
+          <CurledHidingKitten
+            GINGER={GINGER}
+            GINGER_DARK={GINGER_DARK}
+            CREAM={CREAM}
+            PINK={PINK}
+            COCOA={COCOA}
+            TABBY={TABBY}
+          />
+        ) : isScratching ? (
+          <ScratchingKitten
+            GINGER={GINGER}
+            GINGER_DARK={GINGER_DARK}
+            CREAM={CREAM}
+            PINK={PINK}
+            COCOA={COCOA}
+            TABBY={TABBY}
+          />
+        ) : (
+          <StandardKitten
+            behavior={behavior}
+            effectiveMood={effectiveMood}
+            GINGER={GINGER}
+            GINGER_DARK={GINGER_DARK}
+            CREAM={CREAM}
+            PINK={PINK}
+            COCOA={COCOA}
+            TABBY={TABBY}
+            MOUTH_INTERIOR={MOUTH_INTERIOR}
+          />
+        )}
+      </g>
     </svg>
   );
 }
@@ -127,7 +130,7 @@ function StandardKitten({
   return (
     <g className="kitten-standard-root">
       {/* 1. DROP SHADOW */}
-      <g id="kitten-group-shadow">
+      <g id="kitten-group-shadow" className="pointer-events-none">
         <ellipse
           cx="100"
           cy={isEatingOrDrinking ? '184' : '185'}
@@ -550,6 +553,7 @@ function CurledSleepingKitten({
         cy="166"
         rx="68"
         ry="12"
+        className="pointer-events-none"
         fill="url(#cat-shadow-gradient)"
       />
 
@@ -743,6 +747,7 @@ function CurledHidingKitten({
         cy="172"
         rx="64"
         ry="10"
+        className="pointer-events-none"
         fill="url(#cat-shadow-gradient)"
       />
 
@@ -859,6 +864,7 @@ function ScratchingKitten({
         cy="174"
         rx="68"
         ry="8"
+        className="pointer-events-none"
         fill="url(#cat-shadow-gradient)"
       />
 

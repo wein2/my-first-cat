@@ -5,13 +5,15 @@
  * Rules:
  * - food full → eating 2 s then foodBowl 'half'; food empty → meowing + bubble 'food'
  * - water full → drinking + ripples; water empty → meowing + bubble 'water'
- * - litter clean → usingLitter 1.5 s; litter dirty → hesitating + bubble 'litter'
+ * - litter clean → usingLitter 1.5 s; litter dirty → hesitating 700ms → annoyed 1200ms → step back → bubble 'litter'
  * - bed → sleeping, bed becomes 'occupied'
  * - scratching post → scratching 2 s
  * - toy → playing 1.5 s (toy 'moving' then 'stationary')
  * - hiding box → hiding (box 'occupied', cat hidden; tap box again to bring out)
  * - leaving point → bed/hiding box set back to 'vacant'
  */
+
+let isSteppingBackFromLitter = false;
 
 export const defaultReactions = {
   /**
@@ -52,7 +54,24 @@ export const defaultReactions = {
       case 'litterTray': {
         const litter = objects?.litterTray;
         if (litter === 'dirty') {
-          cat.perform('hesitating', { ms: 1500, bubble: 'litter', next: 'idle' });
+          // Sniff dirty tray (hesitating ~700ms)
+          cat.perform('hesitating', { ms: 700 });
+          setTimeout(() => {
+            // Annoyed by smelly tray (~1200ms)
+            cat.perform('annoyed', { ms: 1200 });
+            setTimeout(() => {
+              // Step back away from smelly tray to toy position
+              isSteppingBackFromLitter = true;
+              cat.walkTo('toy').then(() => {
+                isSteppingBackFromLitter = false;
+                // Show litter thought bubble (NOT space bubble)
+                cat.setBubble('litter');
+              }).catch((err) => {
+                isSteppingBackFromLitter = false;
+                if (err !== 'cancelled') console.error('Step back error:', err);
+              });
+            }, 1200);
+          }, 700);
         } else {
           cat.perform('usingLitter', { ms: 1500, next: 'idle' });
         }
@@ -71,6 +90,10 @@ export const defaultReactions = {
       }
 
       case 'toy': {
+        if (isSteppingBackFromLitter) {
+          isSteppingBackFromLitter = false;
+          break;
+        }
         updateObject?.('toy', 'moving');
         cat.perform('playing', { ms: 1500, next: 'idle' });
         setTimeout(() => {

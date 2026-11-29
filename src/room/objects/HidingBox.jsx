@@ -33,7 +33,7 @@ export default function HidingBox({
     <button
       type="button"
       onClick={onClick}
-      className={`relative inline-block cursor-pointer select-none rounded-2xl p-1 transition-transform duration-150 hover:scale-105 active:scale-95 focus:outline-none min-w-[48px] min-h-[48px] ${className}`}
+      className={`relative inline-flex items-center justify-center cursor-pointer select-none rounded-2xl p-1 transition-transform duration-150 hover:scale-105 active:scale-95 focus:outline-none min-w-[56px] min-h-[56px] before:content-[''] before:absolute before:top-1/2 before:left-1/2 before:-translate-x-1/2 before:-translate-y-1/2 before:min-w-[56px] before:min-h-[56px] before:w-full before:h-full ${className}`}
       aria-label={isOccupied ? `${displayName} hiding in cardboard box` : 'Hiding box, vacant'}
       title={isOccupied ? `${displayName} is peeking out!` : 'Hiding box: vacant'}
     >

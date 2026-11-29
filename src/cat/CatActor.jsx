@@ -22,12 +22,18 @@ import Particles from '../components/ui/Particles.jsx';
  */
 export default function CatActor({
   cat,
+  onCatTap,
   className = '',
 }) {
   const { state, tap } = cat;
   const isHiding = state.behavior === 'hiding';
   const isSleeping = state.behavior === 'sleeping';
   const isHappy = state.behavior === 'happy';
+
+  const handleTap = () => {
+    const res = tap();
+    onCatTap?.(res, cat);
+  };
 
   // Burst counter to trigger fresh particle emissions
   const [particleBurst, setParticleBurst] = useState(0);
@@ -48,9 +54,9 @@ export default function CatActor({
   return (
     <div
       data-testid="cat-actor"
-      onClick={tap}
-      className={`absolute select-none cursor-pointer flex flex-col items-center justify-center transition-opacity duration-200 ${
-        isHiding ? 'opacity-0 pointer-events-none' : 'opacity-100'
+      onClick={handleTap}
+      className={`absolute select-none pointer-events-none flex flex-col items-center justify-center transition-opacity duration-200 ${
+        isHiding ? 'opacity-0' : 'opacity-100'
       } ${className}`}
       style={{
         left: `${state.x}%`,
@@ -69,7 +75,7 @@ export default function CatActor({
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          tap();
+          handleTap();
         }
       }}
     >
@@ -80,7 +86,7 @@ export default function CatActor({
 
       {/* Facing flip wrapper: scaleX(-1) for left, scaleX(1) for right */}
       <div
-        className="w-full h-full flex items-center justify-center transition-transform duration-150"
+        className="w-full h-full flex items-center justify-center transition-transform duration-150 pointer-events-none"
         style={{
           transform: state.facing === 'left' ? 'scaleX(-1)' : 'scaleX(1)',
         }}
@@ -89,6 +95,7 @@ export default function CatActor({
           behavior={state.behavior}
           size="100%"
           className="w-full h-full"
+          onKittenClick={handleTap}
         />
       </div>
 

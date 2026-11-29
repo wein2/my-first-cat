@@ -95,6 +95,7 @@ export default function ScaredKittenStep({ onComplete }) {
           objects={roomObjects}
           initialPoint={isSettled ? 'home' : 'hidingBox'}
           initialBehavior={isSettled ? 'idle' : 'hiding'}
+          activeObjectId={isSettled ? null : 'hidingBox'}
           catRef={catRef}
           catName={state.catName}
           onObjectTap={handleObjectTap}

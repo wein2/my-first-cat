@@ -59,6 +59,13 @@ export const ROOM_POINTS = {
     facing: 'left',
   },
 
+  // 5 Play spots for feather toy chase (strictly in central open rug area, no object overlaps)
+  toySpot1: { x: 46, y: 62, facing: 'left' },
+  toySpot2: { x: 45, y: 62, facing: 'right' },
+  toySpot3: { x: 48, y: 72, facing: 'left' },
+  toySpot4: { x: 46, y: 72, facing: 'right' },
+  toySpot5: { x: 39, y: 66, facing: 'right' },
+
   // Litter tray: far right-front floor (visually far from food & water bowls)
   litterTray: {
     x: 68,
@@ -66,6 +73,18 @@ export const ROOM_POINTS = {
     facing: 'right',
   },
 };
+
+/**
+ * Predefined floor spots for Chapter 4 play mission.
+ * Positioned in open rug space without overlapping any object tap areas.
+ */
+export const TOY_SPOTS = [
+  { id: 'toySpot1', toyX: 38, toyY: 62, catX: 46, catY: 62, pointId: 'toySpot1' },
+  { id: 'toySpot2', toyX: 53, toyY: 62, catX: 45, catY: 62, pointId: 'toySpot2' },
+  { id: 'toySpot3', toyX: 40, toyY: 72, catX: 48, catY: 72, pointId: 'toySpot3' },
+  { id: 'toySpot4', toyX: 54, toyY: 72, catX: 46, catY: 72, pointId: 'toySpot4' },
+  { id: 'toySpot5', toyX: 47, toyY: 66, catX: 39, catY: 66, pointId: 'toySpot5' },
+];
 
 /**
  * 7 Interactive Room Objects.

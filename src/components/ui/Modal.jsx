@@ -1,8 +1,10 @@
 import React, { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 
 /**
  * Accessible Modal / Sheet component
  * - Full screen sheet on mobile, centered dialog on desktop
+ * - Rendered through React portal into document.body with z-[1000]
  * - Closes on Escape
  * - Closes on backdrop click
  * - Loose focus trap
@@ -37,12 +39,12 @@ export function Modal({ isOpen, onClose, title, children, className = '' }) {
 
   if (!isOpen) return null;
 
-  return (
+  const content = (
     <div
       role="dialog"
       aria-modal="true"
       aria-label={title || 'Dialog'}
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-cocoa/40 backdrop-blur-xs transition-opacity duration-200"
+      className="fixed inset-0 z-[1000] flex items-center justify-center p-3 sm:p-4 bg-cocoa/40 backdrop-blur-xs transition-opacity duration-200"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           onClose();
@@ -74,4 +76,6 @@ export function Modal({ isOpen, onClose, title, children, className = '' }) {
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(content, document.body) : content;
 }

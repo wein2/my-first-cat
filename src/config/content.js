@@ -208,6 +208,11 @@ export const CH4 = {
     { id: 'rest', label: 'Rest & bonding', emoji: '💤' },
   ],
   allDone: 'Amazing day! {name} is fed, clean, happy and well rested.',
+  // TODO(review): UI labels for Chapter 4 sequencing, hints and modals
+  focusHint: "Let's take care of {mission} first.",
+  orderHint: 'First, {step}.',
+  waterModalTitle: 'Fresh Water Routine',
+  litterModalTitle: 'Litter Tray Cleaning',
 
   feeding: {
     prompt: '{name} is sitting by the empty bowl. Tap the bowl to serve a meal.',
@@ -272,6 +277,8 @@ export const CH4 = {
     ],
     sleepingTap: 'Shh… {name} is sleeping. Let them rest.',
     sleepFact: 'Cats sleep a lot — often 12–16 hours a day, and kittens even more.',
+    // TODO(review): Button label for waking up after resting
+    timePasses: 'Time passes… ⏳',
     wakeUp: '{name} woke up from a nap. Try some gentle pets!',
     petHint: 'Tap gently to pet',
     annoyed: 'Cats sometimes need personal space. Let your cat choose when it wants attention.',
