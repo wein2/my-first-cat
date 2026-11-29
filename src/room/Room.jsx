@@ -254,14 +254,13 @@ export default function Room({
         const posX = objectPositions[obj.id]?.x ?? obj.x;
         const posY = objectPositions[obj.id]?.y ?? obj.y;
 
-        // Raise current mission target above the cat so its tap area is never obstructed
-        const objZIndex = isTarget
-          ? Math.max(Math.round(posY), Math.round(cat.state.y) + 30)
-          : Math.round(posY);
+        // Render object with z-index matching Math.round(y) for proper depth sorting (§6)
+        const objZIndex = Math.round(posY);
 
         return (
           <div
             key={obj.id}
+            data-object-id={obj.id}
             className="absolute flex items-center justify-center"
             style={{
               left: `${posX}%`,

@@ -3,6 +3,7 @@ import Kitten from '../../cat/Kitten.jsx';
 import Particles from '../../components/ui/Particles.jsx';
 import { Card } from '../../components/ui/Card.jsx';
 import { Button } from '../../components/ui/Button.jsx';
+import { play } from '../../audio/sfx.js';
 import { CH4, UI, fill } from '../../config/content.js';
 
 /**
@@ -32,7 +33,8 @@ export default function CelebrationOverlay({
           <Kitten
             behavior="happy"
             size={120}
-            className="w-full h-full"
+            className="w-full h-full cursor-pointer"
+            onClick={() => play('purr')}
           />
         </div>
 

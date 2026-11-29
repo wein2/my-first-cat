@@ -17,73 +17,80 @@ export const ROOM_POINTS = {
     facing: 'right',
   },
 
-  // Food bowl: cat stands slightly right of the bowl, facing left towards it
+  // Food bowl: cat stands slightly right of the bowl, facing left towards it (in front)
   foodBowl: {
     x: 22,
-    y: 84,
+    y: 86,
     facing: 'left',
   },
 
-  // Water bowl: cat stands slightly right of the bowl, facing left towards it
+  // Water bowl: cat stands slightly right of the bowl, facing left towards it (in front)
   waterBowl: {
     x: 42,
-    y: 84,
+    y: 86,
     facing: 'left',
   },
 
   // Cat bed: left-back floor, cat rests on the plush cushion
   bed: {
     x: 20,
-    y: 53,
+    y: 52,
     facing: 'left',
   },
 
-  // Scratching post: right-back floor, cat stands to the left facing the post
+  // In front of cat bed: kitten stands in front facing the bed
+  bedFront: {
+    x: 20,
+    y: 58,
+    facing: 'left',
+  },
+
+  // Scratching post: right-back floor, cat stands to the left facing the post (in front)
   scratchingPost: {
     x: 68,
-    y: 58,
+    y: 60,
     facing: 'right',
   },
 
-  // Hiding box: right-middle floor, cat steps into the box
+  // Hiding box: right-middle floor, cat approaches in front of the box
   hidingBox: {
-    x: 76,
-    y: 68,
+    x: 72,
+    y: 72,
     facing: 'left',
   },
 
-  // Feather wand toy: center-front floor, cat stands nearby facing the feathers
+  // Feather wand toy: center-front floor, cat stands nearby facing the feathers (in front)
   toy: {
     x: 58,
-    y: 80,
+    y: 82,
     facing: 'left',
   },
 
-  // 5 Play spots for feather toy chase (strictly in central open rug area, no object overlaps)
-  toySpot1: { x: 46, y: 62, facing: 'left' },
-  toySpot2: { x: 45, y: 62, facing: 'right' },
-  toySpot3: { x: 48, y: 72, facing: 'left' },
-  toySpot4: { x: 46, y: 72, facing: 'right' },
-  toySpot5: { x: 39, y: 66, facing: 'right' },
+  // 5 Play spots for feather toy chase (strictly in central open rug area, in front of toy wand)
+  toySpot1: { x: 46, y: 64, facing: 'left' },
+  toySpot2: { x: 45, y: 64, facing: 'right' },
+  toySpot3: { x: 48, y: 74, facing: 'left' },
+  toySpot4: { x: 46, y: 74, facing: 'right' },
+  toySpot5: { x: 39, y: 68, facing: 'right' },
 
-  // Litter tray: far right-front floor (visually far from food & water bowls)
+  // Litter tray: far right-front floor, cat stands in front facing tray
   litterTray: {
     x: 68,
-    y: 84,
+    y: 87,
     facing: 'right',
   },
 };
 
 /**
  * Predefined floor spots for Chapter 4 play mission.
- * Positioned in open rug space without overlapping any object tap areas.
+ * Positioned in open rug space with kitten positioned in front of the toy.
  */
 export const TOY_SPOTS = [
-  { id: 'toySpot1', toyX: 38, toyY: 62, catX: 46, catY: 62, pointId: 'toySpot1' },
-  { id: 'toySpot2', toyX: 53, toyY: 62, catX: 45, catY: 62, pointId: 'toySpot2' },
-  { id: 'toySpot3', toyX: 40, toyY: 72, catX: 48, catY: 72, pointId: 'toySpot3' },
-  { id: 'toySpot4', toyX: 54, toyY: 72, catX: 46, catY: 72, pointId: 'toySpot4' },
-  { id: 'toySpot5', toyX: 47, toyY: 66, catX: 39, catY: 66, pointId: 'toySpot5' },
+  { id: 'toySpot1', toyX: 38, toyY: 62, catX: 46, catY: 64, pointId: 'toySpot1' },
+  { id: 'toySpot2', toyX: 53, toyY: 62, catX: 45, catY: 64, pointId: 'toySpot2' },
+  { id: 'toySpot3', toyX: 40, toyY: 72, catX: 48, catY: 74, pointId: 'toySpot3' },
+  { id: 'toySpot4', toyX: 54, toyY: 72, catX: 46, catY: 74, pointId: 'toySpot4' },
+  { id: 'toySpot5', toyX: 47, toyY: 66, catX: 39, catY: 68, pointId: 'toySpot5' },
 ];
 
 /**

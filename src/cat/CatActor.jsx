@@ -83,7 +83,9 @@ export default function CatActor({
         transition: state.transitionMs > 0
           ? `left ${state.transitionMs}ms linear, top ${state.transitionMs}ms linear`
           : 'none',
-        zIndex: Math.round(state.y),
+        zIndex: (state.behavior === 'sleeping' && (state.at === 'bed' || Math.abs(state.y - 52) < 4))
+          ? 55
+          : Math.round(state.y),
       }}
       aria-label={`Kitten, currently ${state.behavior}`}
       role="button"
@@ -110,8 +112,8 @@ export default function CatActor({
         <Kitten
           behavior={state.behavior}
           size="100%"
-          className="w-full h-full"
-          onKittenClick={handleTap}
+          className="w-full h-full cat-actor-kitten pointer-events-none [&>g]:pointer-events-auto cursor-pointer"
+          onClick={handleTap}
         />
       </div>
 

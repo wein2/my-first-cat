@@ -769,3 +769,12 @@
   transform-origin: 50% 80%;
   animation: box-peek-bob 2.2s ease-in-out infinite;
 }
+
+/* Cat actor SVG hit testing: empty SVG box transparent to clicks, kitten body tappable */
+.cat-actor-kitten {
+  pointer-events: none;
+}
+.cat-actor-kitten > g {
+  pointer-events: auto;
+}
+

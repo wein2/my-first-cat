@@ -16,6 +16,7 @@ export default function Kitten({
   size = 160,
   mood,
   className = '',
+  onClick,
   onKittenClick,
 }) {
   const effectiveMood = mood || behavior;
@@ -37,10 +38,11 @@ export default function Kitten({
       viewBox="0 0 200 200"
       width={size}
       height={size}
-      className={`kitten kitten--${behavior} select-none overflow-visible pointer-events-none ${className}`}
+      className={`kitten kitten--${behavior} select-none overflow-visible ${className}`}
       xmlns="http://www.w3.org/2000/svg"
       aria-label={`Kitten feeling ${behavior}`}
       role="img"
+      onClick={onClick || onKittenClick}
     >
       <defs>
         {/* Soft ground shadow gradient */}
@@ -51,54 +53,46 @@ export default function Kitten({
         </radialGradient>
       </defs>
 
-      <g
-        className="pointer-events-auto cursor-pointer"
-        onClick={(e) => {
-          e.stopPropagation();
-          onKittenClick?.(e);
-        }}
-      >
-        {isSleeping ? (
-          <CurledSleepingKitten
-            GINGER={GINGER}
-            GINGER_DARK={GINGER_DARK}
-            CREAM={CREAM}
-            PINK={PINK}
-            COCOA={COCOA}
-            TABBY={TABBY}
-          />
-        ) : isHiding ? (
-          <CurledHidingKitten
-            GINGER={GINGER}
-            GINGER_DARK={GINGER_DARK}
-            CREAM={CREAM}
-            PINK={PINK}
-            COCOA={COCOA}
-            TABBY={TABBY}
-          />
-        ) : isScratching ? (
-          <ScratchingKitten
-            GINGER={GINGER}
-            GINGER_DARK={GINGER_DARK}
-            CREAM={CREAM}
-            PINK={PINK}
-            COCOA={COCOA}
-            TABBY={TABBY}
-          />
-        ) : (
-          <StandardKitten
-            behavior={behavior}
-            effectiveMood={effectiveMood}
-            GINGER={GINGER}
-            GINGER_DARK={GINGER_DARK}
-            CREAM={CREAM}
-            PINK={PINK}
-            COCOA={COCOA}
-            TABBY={TABBY}
-            MOUTH_INTERIOR={MOUTH_INTERIOR}
-          />
-        )}
-      </g>
+      {isSleeping ? (
+        <CurledSleepingKitten
+          GINGER={GINGER}
+          GINGER_DARK={GINGER_DARK}
+          CREAM={CREAM}
+          PINK={PINK}
+          COCOA={COCOA}
+          TABBY={TABBY}
+        />
+      ) : isHiding ? (
+        <CurledHidingKitten
+          GINGER={GINGER}
+          GINGER_DARK={GINGER_DARK}
+          CREAM={CREAM}
+          PINK={PINK}
+          COCOA={COCOA}
+          TABBY={TABBY}
+        />
+      ) : isScratching ? (
+        <ScratchingKitten
+          GINGER={GINGER}
+          GINGER_DARK={GINGER_DARK}
+          CREAM={CREAM}
+          PINK={PINK}
+          COCOA={COCOA}
+          TABBY={TABBY}
+        />
+      ) : (
+        <StandardKitten
+          behavior={behavior}
+          effectiveMood={effectiveMood}
+          GINGER={GINGER}
+          GINGER_DARK={GINGER_DARK}
+          CREAM={CREAM}
+          PINK={PINK}
+          COCOA={COCOA}
+          TABBY={TABBY}
+          MOUTH_INTERIOR={MOUTH_INTERIOR}
+        />
+      )}
     </svg>
   );
 }

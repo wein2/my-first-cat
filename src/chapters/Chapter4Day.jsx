@@ -239,7 +239,7 @@ export default function Chapter4Day() {
           if (cancelled) return;
         } else if (currentMission === 'rest') {
           // Arriving at the bed during intro must NOT trigger sleeping (User Constraint 2)
-          await cat.walkTo('bed');
+          await cat.walkTo('bedFront');
           if (cancelled) return;
           cat.perform('yawning', { ms: 1300, bubble: 'zzz' });
           await new Promise((resolve) => addTimer(resolve, 1300));
@@ -471,7 +471,7 @@ export default function Chapter4Day() {
     if (cat) {
       cat.setBehavior('idle');
       try {
-        await cat.walkTo('home');
+        await cat.walkTo('bedFront');
       } catch {
         // safe fallback
       }

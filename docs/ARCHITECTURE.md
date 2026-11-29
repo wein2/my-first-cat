@@ -172,8 +172,10 @@ Implementation rules:
 ## 6. Room config (`config/room.js`, Phase 2)
 ```js
 export const ROOM_POINTS = {
-  home:       { x: 50, y: 70, facing: 'right' },
-  foodBowl:   { x: 22, y: 78, facing: 'left'  },  // cat stands slightly right of the bowl
+  home:       { x: 50, y: 68, facing: 'right' },
+  foodBowl:   { x: 22, y: 86, facing: 'left'  },  // cat stands slightly right of the bowl
+  bed:        { x: 20, y: 52, facing: 'left'  },  // cat rests on plush cushion
+  bedFront:   { x: 20, y: 58, facing: 'left'  },  // cat stands in front facing the bed
   ...
 };
 export const ROOM_OBJECTS = [

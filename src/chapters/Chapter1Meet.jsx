@@ -133,37 +133,36 @@ export default function Chapter1Meet() {
             </span>
           </div>
 
-          {/* Cozy Cushion */}
-          <div className="absolute bottom-4 w-44 h-12 bg-pink/40 border-2 border-pink/60 rounded-[100%] shadow-sm" />
-
           {/* Particles */}
           <div className="absolute inset-0 pointer-events-none flex items-center justify-center z-20">
             <Particles type="hearts" burst={particleBurst} />
           </div>
 
-          {/* Kitten Wrapper with Look-at-player CSS animation */}
-          <div
-            role="button"
-            tabIndex={currentStep === 0 && !isTapping ? 0 : -1}
+          {/* Tappable Kitten + Cushion Area */}
+          <button
+            type="button"
+            disabled={currentStep !== 0 || isTapping}
             onClick={currentStep === 0 ? handleKittenTap : undefined}
-            onKeyDown={(e) => {
-              if (currentStep === 0 && (e.key === 'Enter' || e.key === ' ')) {
-                e.preventDefault();
-                handleKittenTap();
-              }
-            }}
-            aria-label={currentStep === 0 ? CH1.tapHint : displayName}
-            aria-disabled={currentStep !== 0 || isTapping}
-            className={`relative z-10 transition-transform duration-500 ease-in-out ${
-              currentStep === 0 ? 'cursor-pointer hover:scale-105 active:scale-95' : ''
+            aria-label={`Pet ${displayName}`}
+            className={`relative z-10 flex flex-col items-center justify-end min-w-[48px] min-h-[48px] focus:outline-none transition-transform duration-500 ease-in-out ${
+              currentStep === 0 && !isTapping ? 'cursor-pointer hover:scale-105 active:scale-95' : 'cursor-default'
             } ${
               isLookingAtPlayer && !isTapping
                 ? 'rotate-[-4deg] scale-[1.04]'
                 : 'rotate-0 scale-100'
             }`}
           >
-            <Kitten behavior={kittenBehavior} size={currentStep === 2 ? 180 : 195} />
-          </div>
+            {/* Kitten */}
+            <div className="relative z-10">
+              <Kitten behavior={kittenBehavior} size={currentStep === 2 ? 180 : 195} />
+            </div>
+
+            {/* Cozy Cushion */}
+            <div
+              className="absolute bottom-0 w-44 h-12 bg-pink/40 border-2 border-pink/60 rounded-[100%] shadow-sm pointer-events-none z-0"
+              aria-hidden="true"
+            />
+          </button>
         </div>
       </div>
 

@@ -4,6 +4,7 @@ import ThoughtBubble from '../cat/ThoughtBubble.jsx';
 import Particles from '../components/ui/Particles.jsx';
 import Room from '../room/Room.jsx';
 import { defaultReactions } from '../room/defaultReactions.js';
+import { play } from '../audio/sfx.js';
 import { CH4 } from '../config/content.js';
 
 const BEHAVIORS = [
@@ -467,6 +468,16 @@ function SpriteTab({ reducedMotion }) {
 
   const bubbleKeys = Object.keys(CH4.bubbles);
 
+  const handleSpriteTap = () => {
+    play('meow');
+    setBehavior('nudging');
+    setParticleType('hearts');
+    setParticleBurst((prev) => prev + 1);
+    setTimeout(() => {
+      setBehavior('happy');
+    }, 450);
+  };
+
   return (
     <div className="space-y-3.5">
       {/* Main Stage Card */}
@@ -484,7 +495,12 @@ function SpriteTab({ reducedMotion }) {
               transform: facing === 'left' ? 'scaleX(-1)' : 'scaleX(1)',
             }}
           >
-            <Kitten behavior={behavior} size={size} />
+            <Kitten
+              behavior={behavior}
+              size={size}
+              className="cursor-pointer"
+              onClick={handleSpriteTap}
+            />
           </div>
 
           {/* Floating particle burst overlay */}
