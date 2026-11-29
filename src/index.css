@@ -10,7 +10,530 @@
   }
 }
 
-/* Reduced motion support */
+/* ==========================================================================
+   Kitten SVG Transforms & Animation Anchors
+   Rule: Use transform-box: fill-box and explicit transform-origin on inner
+   groups to ensure proper pivoting without jumping.
+   ========================================================================== */
+
+.kitten-anim-tail {
+  transform-box: fill-box;
+  transform-origin: 15% 85%;
+}
+
+.kitten-anim-body {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+}
+
+.kitten-anim-head {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+}
+
+.kitten-anim-eyes {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.kitten-anim-paw-left,
+.kitten-anim-paw-right {
+  transform-box: fill-box;
+  transform-origin: 50% 10%;
+}
+
+.kitten-anim-sleeping-body {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+}
+
+.kitten-standard-root {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+}
+
+/* ==========================================================================
+   Kitten Keyframes
+   ========================================================================== */
+
+/* Idle breathing on body (3s) */
+@keyframes kitten-idle-breathe {
+  0%, 100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.025, 1.035);
+  }
+}
+
+/* Idle / gentle tail sway (2.5s) */
+@keyframes kitten-tail-sway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+/* Blinking eyes (4s total loop, 120ms closed blink at ~96-98%) */
+@keyframes kitten-blink {
+  0%, 93%, 98%, 100% {
+    transform: scaleY(1);
+  }
+  95.5% {
+    transform: scaleY(0.08);
+  }
+}
+
+/* Walking bounce (0.35s) */
+@keyframes kitten-walk-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Alternating paw nudges during walk */
+@keyframes kitten-paw-step-1 {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes kitten-paw-step-2 {
+  0%, 100% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+}
+
+/* Nudging: head tilts and moves forward then back (0.5s) */
+@keyframes kitten-nudge-head {
+  0% {
+    transform: rotate(0deg) translate(0, 0);
+  }
+  35% {
+    transform: rotate(-9deg) translate(8px, 4px);
+  }
+  70% {
+    transform: rotate(-4deg) translate(4px, 2px);
+  }
+  100% {
+    transform: rotate(0deg) translate(0, 0);
+  }
+}
+
+/* Happy bounce (0.6s) */
+@keyframes kitten-happy-bounce {
+  0%, 100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.02, 0.98);
+  }
+}
+
+@keyframes kitten-happy-tail {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+}
+
+/* Meowing: head lifts slightly (0.8s) */
+@keyframes kitten-meow-head {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  35%, 65% {
+    transform: translateY(-5px) rotate(-4deg);
+  }
+}
+
+/* Eating / Drinking: repeated small dip of lowered head (0.6s) */
+@keyframes kitten-eat-dip {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(6px) rotate(4deg);
+  }
+}
+
+/* Sleeping: slow gentle breathing on curled body (3.5s) */
+@keyframes kitten-sleep-breathe {
+  0%, 100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.02, 1.04);
+  }
+}
+
+/* Playing: crouch -> jump -> pounce loop (0.9s) */
+@keyframes kitten-play-loop {
+  0%, 100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  25% {
+    transform: translateY(6px) scale(1.05, 0.90);
+  }
+  55% {
+    transform: translateY(-16px) scale(0.95, 1.06);
+  }
+  75% {
+    transform: translateY(2px) scale(1.02, 0.98);
+  }
+}
+
+/* Scratching: cat braces body, arches back, digs claws in and pulls downward in rhythmic strokes (0.65s) */
+@keyframes kitten-scratch-brace-body {
+  0%, 100% {
+    transform: scale(1, 1) translateY(0);
+  }
+  25% {
+    transform: scale(0.98, 1.02) translateY(2px);
+  }
+  50% {
+    transform: scale(1.01, 0.99) translateY(-1px);
+  }
+  75% {
+    transform: scale(0.98, 1.02) translateY(2px);
+  }
+}
+
+@keyframes kitten-scratch-pull-left {
+  0% {
+    transform: translateY(-4px);
+  }
+  45% {
+    transform: translateY(22px);
+  }
+  65% {
+    transform: translateY(14px);
+  }
+  85% {
+    transform: translateY(-2px);
+  }
+  100% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes kitten-scratch-pull-right {
+  0% {
+    transform: translateY(22px);
+  }
+  25% {
+    transform: translateY(14px);
+  }
+  45% {
+    transform: translateY(-4px);
+  }
+  85% {
+    transform: translateY(20px);
+  }
+  100% {
+    transform: translateY(22px);
+  }
+}
+
+/* Hiding: curled body with subtle timid breathing, peeking eyes, and tail-tip twitch */
+@keyframes kitten-hide-breathe {
+  0%, 100% {
+    transform: scale(1, 1) translateY(0);
+  }
+  45% {
+    transform: scale(0.985, 0.98) translateY(1.5px);
+  }
+  50% {
+    transform: scale(0.98, 0.975) translateY(2px);
+  }
+  55% {
+    transform: scale(0.985, 0.98) translateY(1.5px);
+  }
+}
+
+@keyframes kitten-hide-peek-eyes {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25%, 35% {
+    transform: translateX(-2.5px);
+  }
+  65%, 75% {
+    transform: translateX(2.5px);
+  }
+}
+
+@keyframes kitten-hide-tail-twitch {
+  0%, 75%, 100% {
+    transform: rotate(0deg);
+  }
+  80% {
+    transform: rotate(-3deg);
+  }
+  85% {
+    transform: rotate(2deg);
+  }
+  90% {
+    transform: rotate(-2deg);
+  }
+}
+
+/* Using Litter: cat spins for 2 rounds at the same spot, then settles into a low squat (4.8s) */
+@keyframes kitten-litter-spin-squat {
+  /* Spin Round 1 (0% - 16%) */
+  0% {
+    transform: scaleX(1) translateX(0) translateY(0);
+  }
+  4% {
+    transform: scaleX(0.4) translateX(-4px) translateY(-2px);
+  }
+  8% {
+    transform: scaleX(-1) translateX(0) translateY(0);
+  }
+  12% {
+    transform: scaleX(-0.4) translateX(4px) translateY(-2px);
+  }
+  16% {
+    transform: scaleX(1) translateX(0) translateY(0);
+  }
+
+  /* Spin Round 2 (16% - 32%) */
+  20% {
+    transform: scaleX(0.4) translateX(-4px) translateY(-2px);
+  }
+  24% {
+    transform: scaleX(-1) translateX(0) translateY(0);
+  }
+  28% {
+    transform: scaleX(-0.4) translateX(4px) translateY(-2px);
+  }
+  32% {
+    transform: scaleX(1) translateX(0) translateY(0);
+  }
+
+  /* Settle into spot (32% - 40%) */
+  36% {
+    transform: scaleX(1) translateX(0) translateY(3px);
+  }
+  40% {
+    transform: scaleX(1.05) translateX(0) translateY(12px) scaleY(0.85);
+  }
+
+  /* Hold squat doing business (40% - 88%) */
+  88% {
+    transform: scaleX(1.05) translateX(0) translateY(12px) scaleY(0.85);
+  }
+
+  /* Rise back up (88% - 100%) */
+  100% {
+    transform: scaleX(1) translateX(0) translateY(0) scaleY(1);
+  }
+}
+
+@keyframes kitten-litter-tail-tuck {
+  0%, 34% {
+    transform: rotate(0deg);
+  }
+  40%, 88% {
+    transform: rotate(-32deg) translateY(6px);
+  }
+  94%, 100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* Annoyed: quick sharp tail flick (0.3s) */
+@keyframes kitten-tail-flick {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-22deg);
+  }
+  65% {
+    transform: rotate(24deg);
+  }
+  85% {
+    transform: rotate(-8deg);
+  }
+}
+
+/* ==========================================================================
+   Class Mappings for 14 Behaviors
+   ========================================================================== */
+
+/* 1. idle */
+.kitten--idle .kitten-anim-body {
+  animation: kitten-idle-breathe 3s ease-in-out infinite;
+}
+.kitten--idle .kitten-anim-tail {
+  animation: kitten-tail-sway 2.5s ease-in-out infinite;
+}
+.kitten--idle .kitten-anim-eyes {
+  animation: kitten-blink 4s infinite;
+}
+
+/* 2. walking */
+.kitten--walking .kitten-standard-root {
+  animation: kitten-walk-bounce 0.35s ease-in-out infinite;
+}
+.kitten--walking .kitten-anim-paw-left {
+  animation: kitten-paw-step-1 0.35s ease-in-out infinite;
+}
+.kitten--walking .kitten-anim-paw-right {
+  animation: kitten-paw-step-2 0.35s ease-in-out infinite;
+}
+.kitten--walking .kitten-anim-tail {
+  animation: kitten-tail-sway 1.2s ease-in-out infinite;
+}
+
+/* 3. nudging */
+.kitten--nudging .kitten-anim-head {
+  animation: kitten-nudge-head 0.5s ease-in-out infinite;
+}
+
+/* 4. happy */
+.kitten--happy .kitten-standard-root {
+  animation: kitten-happy-bounce 0.6s ease-in-out infinite;
+}
+.kitten--happy .kitten-anim-tail {
+  animation: kitten-happy-tail 0.4s ease-in-out infinite;
+}
+
+/* 5. meowing */
+.kitten--meowing .kitten-anim-head {
+  animation: kitten-meow-head 0.8s ease-in-out infinite;
+}
+.kitten--meowing .kitten-anim-tail {
+  animation: kitten-tail-sway 2s ease-in-out infinite;
+}
+
+/* 6. eating */
+.kitten--eating .kitten-anim-head {
+  animation: kitten-eat-dip 0.6s ease-in-out infinite;
+}
+
+/* 7. drinking */
+.kitten--drinking .kitten-anim-head {
+  animation: kitten-eat-dip 0.6s ease-in-out infinite;
+}
+
+/* 8. sleeping */
+.kitten--sleeping .kitten-anim-sleeping-body {
+  animation: kitten-sleep-breathe 3.5s ease-in-out infinite;
+}
+
+/* 9. playing */
+.kitten--playing .kitten-standard-root {
+  animation: kitten-play-loop 0.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.kitten--playing .kitten-anim-tail {
+  animation: kitten-happy-tail 0.45s ease-in-out infinite;
+}
+
+/* 10. scratching */
+.kitten--scratching .kitten-scratch-body-arch {
+  animation: kitten-scratch-brace-body 0.65s ease-in-out infinite;
+}
+.kitten--scratching .kitten-scratch-arm-left {
+  animation: kitten-scratch-pull-left 0.65s ease-in-out infinite;
+}
+.kitten--scratching .kitten-scratch-arm-right {
+  animation: kitten-scratch-pull-right 0.65s ease-in-out infinite;
+}
+.kitten--scratching .kitten-scratch-tail {
+  transform-origin: 58px 124px;
+  animation: kitten-happy-tail 0.4s ease-in-out infinite;
+}
+
+/* 11. usingLitter */
+.kitten--usingLitter .kitten-standard-root {
+  animation: kitten-litter-spin-squat 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.kitten--usingLitter .kitten-anim-tail {
+  animation: kitten-litter-tail-tuck 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* 12. hesitating */
+.kitten--hesitating .kitten-standard-root {
+  transform: translateX(-4px) rotate(-2deg);
+}
+
+/* 13. hiding */
+.kitten--hiding .kitten-anim-hiding-body {
+  animation: kitten-hide-breathe 3.5s ease-in-out infinite;
+}
+.kitten--hiding .kitten-anim-hiding-eyes {
+  animation: kitten-hide-peek-eyes 4s ease-in-out infinite;
+}
+.kitten--hiding .kitten-anim-hiding-tail {
+  transform-origin: 100px 150px;
+  animation: kitten-hide-tail-twitch 3.2s ease-in-out infinite;
+}
+
+/* 14. annoyed */
+.kitten--annoyed .kitten-anim-tail {
+  animation: kitten-tail-flick 0.3s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+/* ==========================================================================
+   Particles & UI Elements
+   ========================================================================== */
+
+@keyframes particle-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(calc(var(--particle-tx) * 0.4), calc(var(--particle-ty) * 0.4)) scale(var(--particle-scale));
+  }
+  75% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--particle-tx), var(--particle-ty)) scale(calc(var(--particle-scale) * 1.25));
+  }
+}
+
+.particle-item {
+  position: absolute;
+  animation: particle-rise 1.2s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes bubble-gentle-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-bounce-gentle {
+  animation: bubble-gentle-bob 2.5s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Reduced Motion Support
+   Requirement: Disable kitten keyframes while keeping the poses intact.
+   ========================================================================== */
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
@@ -20,4 +543,45 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  .kitten-anim-tail,
+  .kitten-anim-body,
+  .kitten-anim-head,
+  .kitten-anim-eyes,
+  .kitten-anim-paw-left,
+  .kitten-anim-paw-right,
+  .kitten-scratch-body-arch,
+  .kitten-scratch-arm-left,
+  .kitten-scratch-arm-right,
+  .kitten-scratch-tail,
+  .kitten-anim-sleeping-body,
+  .kitten-anim-hiding-body,
+  .kitten-anim-hiding-eyes,
+  .kitten-anim-hiding-tail,
+  .kitten-standard-root,
+  .particle-item,
+  .animate-bounce-gentle {
+    animation: none !important;
+  }
+}
+
+/* In-app simulated reduced motion for Playground testing */
+.reduce-motion .kitten-anim-tail,
+.reduce-motion .kitten-anim-body,
+.reduce-motion .kitten-anim-head,
+.reduce-motion .kitten-anim-eyes,
+.reduce-motion .kitten-anim-paw-left,
+.reduce-motion .kitten-anim-paw-right,
+.reduce-motion .kitten-scratch-body-arch,
+.reduce-motion .kitten-scratch-arm-left,
+.reduce-motion .kitten-scratch-arm-right,
+.reduce-motion .kitten-scratch-tail,
+.reduce-motion .kitten-anim-sleeping-body,
+.reduce-motion .kitten-anim-hiding-body,
+.reduce-motion .kitten-anim-hiding-eyes,
+.reduce-motion .kitten-anim-hiding-tail,
+.reduce-motion .kitten-standard-root,
+.reduce-motion .particle-item,
+.reduce-motion .animate-bounce-gentle {
+  animation: none !important;
 }
