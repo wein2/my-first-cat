@@ -48,6 +48,7 @@ export const CHAPTERS = [
 // CHAPTER 1 — MEET YOUR KITTEN
 // -----------------------------------------------------------------------------
 export const CH1 = {
+  rescueSign: 'Animal Rescue',
   intro: 'A little rescued kitten is waiting for a forever home.',
   tapHint: 'Tap the kitten to say hello',
   afterTap: 'They like you! 💕',
@@ -67,6 +68,9 @@ export const CH2 = {
   hint: 'Tap items to add or remove them.',
   missingTitle: 'Still missing',
   wrongTitle: 'Rethink these',
+  fixBasket: 'Fix my basket',
+  basketCount: '{count} items selected',
+  basketReviewTitle: "Let's check your basket",
   allGood: 'Perfect basket! {name} has everything they need.',
   items: [
     { id: 'kittenFood', emoji: '🥫', label: 'Kitten food', required: true,

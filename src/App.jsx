@@ -7,6 +7,8 @@ import { Card } from './components/ui/Card.jsx';
 import { Modal } from './components/ui/Modal.jsx';
 import { GuideModal } from './components/GuideModal.jsx';
 import DevPlayground from './dev/DevPlayground.jsx';
+import Chapter1Meet from './chapters/Chapter1Meet.jsx';
+import Chapter2Shopping from './chapters/Chapter2Shopping.jsx';
 
 export default function App() {
   // Check for ?dev=1 query parameter
@@ -47,36 +49,44 @@ function GameShell() {
       <TopBar onRequestReset={() => setShowResetConfirm(true)} />
 
       {/* Main Chapter Content */}
-      <main className="flex-1 flex flex-col justify-center p-4 transition-opacity duration-300 motion-reduce:transition-none">
+      <main className={`flex-1 flex flex-col transition-opacity duration-300 motion-reduce:transition-none ${
+        isFinished || currentChapterId > 2 ? 'justify-center p-4' : ''
+      }`}>
         {!isFinished ? (
-          <div className="space-y-6 text-center">
-            {/* Chapter Card */}
-            <Card className="py-8 px-6 space-y-4 bg-white/80 border-2 border-cocoa/10 shadow-md">
-              <div className="text-6xl animate-pulse motion-reduce:animate-none select-none">
-                {chapterData.emoji}
-              </div>
-              <div className="space-y-1">
-                <span className="text-xs font-bold uppercase tracking-wider text-cocoa/60">
-                  Chapter {chapterData.id} of 7
-                </span>
-                <h1 className="text-2xl font-extrabold text-cocoa">
-                  {chapterData.title}
-                </h1>
-              </div>
-              <p className="text-sm text-cocoa/80 max-w-xs mx-auto">
-                Placeholder for Chapter {chapterData.id}. Complete this chapter to advance your kitten care journey.
-              </p>
-            </Card>
+          currentChapterId === 1 ? (
+            <Chapter1Meet />
+          ) : currentChapterId === 2 ? (
+            <Chapter2Shopping />
+          ) : (
+            <div className="space-y-6 text-center">
+              {/* Chapter Card */}
+              <Card className="py-8 px-6 space-y-4 bg-white/80 border-2 border-cocoa/10 shadow-md">
+                <div className="text-6xl animate-pulse motion-reduce:animate-none select-none">
+                  {chapterData.emoji}
+                </div>
+                <div className="space-y-1">
+                  <span className="text-xs font-bold uppercase tracking-wider text-cocoa/60">
+                    Chapter {chapterData.id} of 7
+                  </span>
+                  <h1 className="text-2xl font-extrabold text-cocoa">
+                    {chapterData.title}
+                  </h1>
+                </div>
+                <p className="text-sm text-cocoa/80 max-w-xs mx-auto">
+                  Placeholder for Chapter {chapterData.id}. Complete this chapter to advance your kitten care journey.
+                </p>
+              </Card>
 
-            {/* Action */}
-            <Button
-              variant="primary"
-              onClick={handleCompleteChapter}
-              className="w-full text-lg py-3.5 shadow-md"
-            >
-              Complete chapter
-            </Button>
-          </div>
+              {/* Action */}
+              <Button
+                variant="primary"
+                onClick={handleCompleteChapter}
+                className="w-full text-lg py-3.5 shadow-md"
+              >
+                Complete chapter
+              </Button>
+            </div>
+          )
         ) : (
           /* Finished Screen (Chapter 8) */
           <div className="space-y-6 text-center">
