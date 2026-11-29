@@ -6,7 +6,7 @@ import React from 'react';
  * Props:
  * - behavior: 'idle' | 'walking' | 'nudging' | 'happy' | 'meowing' | 'eating' |
  *             'drinking' | 'sleeping' | 'playing' | 'scratching' | 'usingLitter' |
- *             'hesitating' | 'hiding' | 'annoyed' (default: 'idle')
+ *             'hesitating' | 'hiding' | 'annoyed' | 'yawning' (default: 'idle')
  * - size: number in px (default: 160)
  * - mood: optional override for expression ('happy' | 'annoyed' | 'sleepy' | 'curious' etc.)
  * - className: optional additional class names
@@ -121,6 +121,7 @@ function StandardKitten({
   const isUsingLitter = behavior === 'usingLitter';
   const isMeowing = behavior === 'meowing';
   const isHappy = behavior === 'happy' || effectiveMood === 'happy';
+  const isYawning = behavior === 'yawning' || effectiveMood === 'yawning';
 
   // Eating/Drinking: cat is bending down with head lowered near floor
   const headCY = isEatingOrDrinking ? 134 : 76;
@@ -267,6 +268,14 @@ function StandardKitten({
                 <path d="M 138 58 L 162 36 L 124 46 Z" fill={GINGER} stroke={COCOA} strokeWidth="3.5" strokeLinejoin="round" />
                 <path d="M 140 54 L 157 38 L 128 46 Z" fill={PINK} />
               </>
+            ) : isYawning ? (
+              /* Yawning: ears relaxed and tilted slightly back */
+              <>
+                <path d="M 62 58 L 40 30 L 78 44 Z" fill={GINGER} stroke={COCOA} strokeWidth="3.5" strokeLinejoin="round" />
+                <path d="M 60 52 L 46 33 L 74 44 Z" fill={PINK} />
+                <path d="M 138 58 L 160 30 L 122 44 Z" fill={GINGER} stroke={COCOA} strokeWidth="3.5" strokeLinejoin="round" />
+                <path d="M 140 52 L 154 33 L 126 44 Z" fill={PINK} />
+              </>
             ) : (
               /* Upright perky ears (default, happy, meowing, walking, scratching, playing) */
               <>
@@ -392,6 +401,14 @@ function StandardKitten({
                 <circle cx="74" cy={headCY - 5} r="2.8" fill="#FFFFFF" />
                 <circle cx="118" cy={headCY - 5} r="2.8" fill="#FFFFFF" />
               </g>
+            ) : isYawning ? (
+              /* Yawning: eyes squeezed shut in tight arcs with corner crinkles */
+              <g stroke={COCOA} strokeWidth="3.5" strokeLinecap="round" fill="none">
+                <path d={`M 68 ${headCY} Q 78 ${headCY - 7} 88 ${headCY}`} />
+                <path d={`M 112 ${headCY} Q 122 ${headCY - 7} 132 ${headCY}`} />
+                <path d={`M 64 ${headCY - 2} L 69 ${headCY}`} strokeWidth="2.5" />
+                <path d={`M 136 ${headCY - 2} L 131 ${headCY}`} strokeWidth="2.5" />
+              </g>
             ) : (
               /* Default / Idle / Walking / Playing: Big glossy shiny anime eyes */
               <g>
@@ -469,6 +486,33 @@ function StandardKitten({
                 strokeWidth="2.2"
                 strokeLinecap="round"
               />
+            ) : isYawning ? (
+              /* Yawning: tall open oval mouth with pink inside and a tiny tongue */
+              <g className="kitten-anim-yawn-mouth">
+                <ellipse
+                  cx="100"
+                  cy={headCY + 21}
+                  rx="7.5"
+                  ry="11"
+                  fill={MOUTH_INTERIOR}
+                  stroke={COCOA}
+                  strokeWidth="2.5"
+                />
+                <ellipse
+                  cx="100"
+                  cy={headCY + 18}
+                  rx="5"
+                  ry="5.5"
+                  fill="#C45A6D"
+                  opacity="0.6"
+                />
+                <path
+                  d={`M 96.5 ${headCY + 25} Q 100 ${headCY + 22} 103.5 ${headCY + 25} Q 104.5 ${headCY + 29.5} 100 ${headCY + 31} Q 95.5 ${headCY + 29.5} 96.5 ${headCY + 25} Z`}
+                  fill={PINK}
+                  stroke={COCOA}
+                  strokeWidth="1.2"
+                />
+              </g>
             ) : (
               /* Default cute "w" mouth */
               <path

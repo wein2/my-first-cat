@@ -235,8 +235,8 @@ export default function Chapter4Day() {
           // Arriving at the bed during intro must NOT trigger sleeping (User Constraint 2)
           await cat.walkTo('bed');
           if (cancelled) return;
-          cat.perform('meowing', { ms: 1500, bubble: 'zzz' });
-          await new Promise((resolve) => addTimer(resolve, 1500));
+          cat.perform('yawning', { ms: 1300, bubble: 'zzz' });
+          await new Promise((resolve) => addTimer(resolve, 1300));
           if (cancelled) return;
         }
 

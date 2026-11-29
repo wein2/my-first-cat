@@ -371,8 +371,64 @@
   }
 }
 
+/* Yawning: mouth opens ~0.4s (31%), holds ~0.6s (77%), closes ~0.3s (100%), with a gentle stretch (1.3s total) */
+@keyframes kitten-yawn-mouth {
+  0% {
+    transform: scale(0.2, 0.1);
+    opacity: 0.3;
+  }
+  31% {
+    transform: scale(1, 1);
+    opacity: 1;
+  }
+  77% {
+    transform: scale(1, 1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.2, 0.1);
+    opacity: 0.3;
+  }
+}
+
+@keyframes kitten-yawn-head {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  31%, 77% {
+    transform: translateY(-4px) rotate(-4deg);
+  }
+}
+
+@keyframes kitten-yawn-stretch-body {
+  0%, 100% {
+    transform: scale(1, 1) translateY(0);
+  }
+  31%, 77% {
+    transform: scale(1.02, 1.04) translateY(-2px);
+  }
+}
+
+@keyframes kitten-yawn-paws {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+  }
+  31%, 77% {
+    transform: translateY(1.5px) translateX(-1px);
+  }
+}
+
+@keyframes kitten-yawn-tail {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  31%, 77% {
+    transform: rotate(8deg);
+  }
+}
+
 /* ==========================================================================
-   Class Mappings for 14 Behaviors
+   Class Mappings for 15 Behaviors
    ========================================================================== */
 
 /* 1. idle */
@@ -489,6 +545,30 @@
   animation: kitten-tail-flick 0.3s cubic-bezier(0.25, 1, 0.5, 1) infinite;
 }
 
+/* 15. yawning */
+.kitten--yawning .kitten-anim-yawn-mouth {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: kitten-yawn-mouth 1.3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+.kitten--yawning .kitten-anim-head {
+  transform-origin: 100px 110px;
+  animation: kitten-yawn-head 1.3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+.kitten--yawning .kitten-anim-body {
+  transform-origin: 100px 160px;
+  animation: kitten-yawn-stretch-body 1.3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+.kitten--yawning .kitten-anim-paw-left,
+.kitten--yawning .kitten-anim-paw-right {
+  transform-origin: 100px 176px;
+  animation: kitten-yawn-paws 1.3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+.kitten--yawning .kitten-anim-tail {
+  transform-origin: 124px 150px;
+  animation: kitten-yawn-tail 1.3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
 /* ==========================================================================
    Particles & UI Elements
    ========================================================================== */
@@ -558,6 +638,7 @@
   .kitten-anim-hiding-body,
   .kitten-anim-hiding-eyes,
   .kitten-anim-hiding-tail,
+  .kitten-anim-yawn-mouth,
   .kitten-standard-root,
   .particle-item,
   .animate-bounce-gentle,
@@ -567,6 +648,13 @@
   .toy-feathers-flutter,
   .box-peeking-cat {
     animation: none !important;
+  }
+
+  .kitten--yawning .kitten-anim-head {
+    transform: translateY(-4px) rotate(-4deg);
+  }
+  .kitten--yawning .kitten-anim-body {
+    transform: scale(1.02, 1.04) translateY(-2px);
   }
 }
 
@@ -585,6 +673,7 @@
 .reduce-motion .kitten-anim-hiding-body,
 .reduce-motion .kitten-anim-hiding-eyes,
 .reduce-motion .kitten-anim-hiding-tail,
+.reduce-motion .kitten-anim-yawn-mouth,
 .reduce-motion .kitten-standard-root,
 .reduce-motion .particle-item,
 .reduce-motion .animate-bounce-gentle,
@@ -594,6 +683,13 @@
 .reduce-motion .toy-feathers-flutter,
 .reduce-motion .box-peeking-cat {
   animation: none !important;
+}
+
+.reduce-motion .kitten--yawning .kitten-anim-head {
+  transform: translateY(-4px) rotate(-4deg);
+}
+.reduce-motion .kitten--yawning .kitten-anim-body {
+  transform: scale(1.02, 1.04) translateY(-2px);
 }
 
 /* ==========================================================================

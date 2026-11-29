@@ -21,6 +21,7 @@ const BEHAVIORS = [
   'hesitating',
   'hiding',
   'annoyed',
+  'yawning',
 ];
 
 export default function DevPlayground() {
@@ -597,10 +598,10 @@ function SpriteTab({ reducedMotion }) {
         </div>
       </div>
 
-      {/* 14 Behaviors Selector */}
+      {/* 15 Behaviors Selector */}
       <div>
         <label className="text-xs font-bold uppercase tracking-wider text-cocoa/60 block mb-1.5">
-          Behaviors (14 total)
+          Behaviors ({BEHAVIORS.length} total)
         </label>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
           {BEHAVIORS.map((b) => {

@@ -117,7 +117,7 @@ cat.cancel()                   // cancel movement + all pending timers
 ```
 
 Behaviors (exactly one active): `idle, walking, nudging, happy, meowing, eating, drinking,
-sleeping, playing, scratching, usingLitter, hesitating, hiding, annoyed`.
+sleeping, playing, scratching, usingLitter, hesitating, hiding, annoyed, yawning`.
 
 Implementation rules:
 - Keep a `runId` counter in a ref. Every walkTo/perform increments it; any timer or
@@ -146,8 +146,9 @@ Implementation rules:
   head, ears, eyes, mouth, whiskers, cheeks`. Ginger body (#E9AE72), cream belly/muzzle
   (#F7F1E5), pink nose/inner ears (#DDA5AF), cocoa outlines (#51453D, 3px, round joins).
 - Props: `behavior`, `size`, `mood` (optional override). Expression is derived from behavior:
-  - eyes: open (default) / closed arcs (happy, sleeping, eating) / narrowed (annoyed) / wide (hiding)
-  - mouth: small "w" (default) / open (meowing) / flat (annoyed, hesitating)
+  - eyes: open (default) / closed arcs (happy, sleeping, eating) / narrowed (annoyed) / wide (hiding) / squeezed shut tight arcs (yawning)
+  - mouth: small "w" (default) / open (meowing) / flat (annoyed, hesitating) / tall open oval with pink inside & tiny tongue (yawning)
+  - head & ears: tilted slightly up/back, ears slightly back (yawning)
 - Pose via CSS class on the root: `kitten--{behavior}`. Keyframes live in index.css.
 - Positioning container (CatActor) and the animated sprite (Kitten) are SEPARATE elements so
   movement transitions and pose animations run at the same time. Facing flip = `scaleX(-1)`
