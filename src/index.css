@@ -560,7 +560,12 @@
   .kitten-anim-hiding-tail,
   .kitten-standard-root,
   .particle-item,
-  .animate-bounce-gentle {
+  .animate-bounce-gentle,
+  .water-ripple-1,
+  .water-ripple-2,
+  .toy-moving-active,
+  .toy-feathers-flutter,
+  .box-peeking-cat {
     animation: none !important;
   }
 }
@@ -582,6 +587,89 @@
 .reduce-motion .kitten-anim-hiding-tail,
 .reduce-motion .kitten-standard-root,
 .reduce-motion .particle-item,
-.reduce-motion .animate-bounce-gentle {
+.reduce-motion .animate-bounce-gentle,
+.reduce-motion .water-ripple-1,
+.reduce-motion .water-ripple-2,
+.reduce-motion .toy-moving-active,
+.reduce-motion .toy-feathers-flutter,
+.reduce-motion .box-peeking-cat {
   animation: none !important;
+}
+
+/* ==========================================================================
+   Room Objects Keyframes & Animations (Phase 2)
+   ========================================================================== */
+
+/* WaterBowl concentric ripples */
+@keyframes water-ripple-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.water-ripple-1 {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: water-ripple-pulse 1.4s ease-out infinite;
+}
+
+.water-ripple-2 {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: water-ripple-pulse 1.4s ease-out infinite 0.7s;
+}
+
+/* Toy wand sway & feather flutter */
+@keyframes toy-wand-sway-anim {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes toy-feathers-flutter-anim {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-10deg) scale(1.05);
+  }
+  75% {
+    transform: rotate(14deg) scale(0.95);
+  }
+}
+
+.toy-moving-active {
+  transform-box: fill-box;
+  transform-origin: 20% 90%;
+  animation: toy-wand-sway-anim 0.8s ease-in-out infinite;
+}
+
+.toy-feathers-flutter {
+  transform-box: fill-box;
+  transform-origin: 20% 50%;
+  animation: toy-feathers-flutter-anim 0.4s ease-in-out infinite;
+}
+
+/* Hiding box peeking cat gentle curiosity */
+@keyframes box-peek-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+.box-peeking-cat {
+  transform-box: fill-box;
+  transform-origin: 50% 80%;
+  animation: box-peek-bob 2.2s ease-in-out infinite;
 }
