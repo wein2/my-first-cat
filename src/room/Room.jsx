@@ -28,6 +28,8 @@ import HidingBox from './objects/HidingBox.jsx';
  */
 export default function Room({
   objects = {},
+  initialPoint = 'home',
+  initialBehavior = 'idle',
   onObjectChange,
   onObjectTap,
   onArrive,
@@ -44,6 +46,8 @@ export default function Room({
   // Initialize cat controller
   const cat = useCatController({
     points: ROOM_POINTS,
+    initialPoint,
+    initialBehavior,
     objects,
     getObjects: () => objectsRef.current,
     onArrive: (pointId, objectsNow) => {

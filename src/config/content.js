@@ -187,6 +187,12 @@ export const CH3 = {
   scaredLesson:
     'New cats often need time to adjust. Keep things calm, and keep an eye on eating, drinking and toileting. Contact a vet if you notice anything worrying.',
   hidingTapMessage: 'Be patient — {name} will come out when they feel safe.',
+  // TODO(review): Chapter 3 UI labels for room placement and danger spotting
+  spotTaken: 'That spot is taken — try another.',
+  tapToReturn: 'Tap a placed item on the map to return it to the tray',
+  dangersFoundCount: '{found} of {total} dangers spotted',
+  itemsPlacedCount: '{placed} of {total} items placed',
+  settledTitle: '{name} feels safe and settled!',
 };
 
 // -----------------------------------------------------------------------------

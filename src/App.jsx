@@ -9,6 +9,7 @@ import { GuideModal } from './components/GuideModal.jsx';
 import DevPlayground from './dev/DevPlayground.jsx';
 import Chapter1Meet from './chapters/Chapter1Meet.jsx';
 import Chapter2Shopping from './chapters/Chapter2Shopping.jsx';
+import Chapter3Home from './chapters/Chapter3Home.jsx';
 
 export default function App() {
   // Check for ?dev=1 query parameter
@@ -50,13 +51,15 @@ function GameShell() {
 
       {/* Main Chapter Content */}
       <main className={`flex-1 flex flex-col transition-opacity duration-300 motion-reduce:transition-none ${
-        isFinished || currentChapterId > 2 ? 'justify-center p-4' : ''
+        isFinished || currentChapterId > 3 ? 'justify-center p-4' : ''
       }`}>
         {!isFinished ? (
           currentChapterId === 1 ? (
             <Chapter1Meet />
           ) : currentChapterId === 2 ? (
             <Chapter2Shopping />
+          ) : currentChapterId === 3 ? (
+            <Chapter3Home />
           ) : (
             <div className="space-y-6 text-center">
               {/* Chapter Card */}

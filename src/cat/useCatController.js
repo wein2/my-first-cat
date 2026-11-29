@@ -17,22 +17,24 @@ import { ROOM_POINTS } from '../config/room.js';
  */
 export function useCatController({
   points = ROOM_POINTS,
+  initialPoint = 'home',
+  initialBehavior = 'idle',
   objects,
   getObjects,
   onArrive,
   onAutoReact,
   onLeavePoint,
 } = {}) {
-  // Initial spawn at 'home'
-  const homePoint = points.home || { x: 50, y: 68, facing: 'right' };
+  // Initial spawn point and behavior (supports custom initialPoint & initialBehavior)
+  const spawnPoint = points[initialPoint] || points.home || { x: 50, y: 68, facing: 'right' };
 
   const [state, setState] = useState({
-    behavior: 'idle',
-    x: homePoint.x,
-    y: homePoint.y,
-    facing: homePoint.facing || 'right',
+    behavior: initialBehavior,
+    x: spawnPoint.x,
+    y: spawnPoint.y,
+    facing: spawnPoint.facing || 'right',
     bubble: null,
-    at: 'home',
+    at: initialPoint,
     transitionMs: 0,
   });
 
@@ -42,10 +44,10 @@ export function useCatController({
   const tapTimerRef = useRef(null);
   const walkPromiseRef = useRef(null);
   const currentPosRef = useRef({
-    startX: homePoint.x,
-    startY: homePoint.y,
-    targetX: homePoint.x,
-    targetY: homePoint.y,
+    startX: spawnPoint.x,
+    startY: spawnPoint.y,
+    targetX: spawnPoint.x,
+    targetY: spawnPoint.y,
     startTime: Date.now(),
     duration: 0,
     isWalking: false,
