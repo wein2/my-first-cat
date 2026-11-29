@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { ROOM_POINTS } from '../config/room.js';
+import { play, stop } from '../audio/sfx.js';
 
 /**
  * useCatController - The kitten's brain (§4).
@@ -36,6 +37,7 @@ export function useCatController({
     bubble: null,
     at: initialPoint,
     transitionMs: 0,
+    heartBurst: 0,
   });
 
   // Reference hooks to prevent stale closures without re-triggering effects
@@ -55,6 +57,9 @@ export function useCatController({
 
   const recentTapsRef = useRef([]);
   const ignoreTapsUntilRef = useRef(0);
+  const lastTapTimeRef = useRef(0);
+  const pendingGentleRef = useRef(false);
+  const pendingGentleTimerRef = useRef(null);
   const prevObjectsRef = useRef(objects || (getObjects ? getObjects() : {}));
 
   const getObjectsRef = useRef(getObjects);
@@ -72,6 +77,7 @@ export function useCatController({
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
       if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
+      if (pendingGentleTimerRef.current) clearTimeout(pendingGentleTimerRef.current);
       if (walkPromiseRef.current) {
         walkPromiseRef.current.reject('unmounted');
         walkPromiseRef.current = null;
@@ -115,6 +121,11 @@ export function useCatController({
       clearTimeout(tapTimerRef.current);
       tapTimerRef.current = null;
     }
+    if (pendingGentleTimerRef.current) {
+      clearTimeout(pendingGentleTimerRef.current);
+      pendingGentleTimerRef.current = null;
+    }
+    pendingGentleRef.current = false;
 
     if (walkPromiseRef.current) {
       walkPromiseRef.current.reject('cancelled');
@@ -251,7 +262,7 @@ export function useCatController({
 
   /**
    * tap - Player taps the kitten.
-   * Handles sleeping, hiding, rapid-tap annoyance, and gentle petting sequence.
+   * Handles sleeping, hiding, rapid-tap annoyance, quick taps, and gentle petting sequence.
    */
   const tap = useCallback(() => {
     const now = Date.now();
@@ -263,11 +274,18 @@ export function useCatController({
 
     // Ignore taps after annoyance
     if (now < ignoreTapsUntilRef.current) {
+      lastTapTimeRef.current = now;
       return 'annoyed';
     }
 
     // Sleeping kitten stays asleep with 'zzz' bubble
     if (state.behavior === 'sleeping') {
+      lastTapTimeRef.current = now;
+      pendingGentleRef.current = false;
+      if (pendingGentleTimerRef.current) {
+        clearTimeout(pendingGentleTimerRef.current);
+        pendingGentleTimerRef.current = null;
+      }
       setBubble('zzz');
       if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
       tapTimerRef.current = setTimeout(() => {
@@ -278,8 +296,18 @@ export function useCatController({
 
     // Hiding kitten stays hiding
     if (state.behavior === 'hiding') {
+      lastTapTimeRef.current = now;
+      pendingGentleRef.current = false;
+      if (pendingGentleTimerRef.current) {
+        clearTimeout(pendingGentleTimerRef.current);
+        pendingGentleTimerRef.current = null;
+      }
       return 'hiding';
     }
+
+    // Compute interval = now - lastTapTime, THEN update lastTapTime
+    const interval = lastTapTimeRef.current > 0 ? (now - lastTapTimeRef.current) : 10000;
+    lastTapTimeRef.current = now;
 
     // Rapid-tap detection: track timestamps within last 2000 ms
     const recent = recentTapsRef.current.filter((t) => now - t < 2000);
@@ -290,10 +318,17 @@ export function useCatController({
     if (recent.length >= 4) {
       recentTapsRef.current = [];
       ignoreTapsUntilRef.current = now + 1500;
+      pendingGentleRef.current = false;
+      if (pendingGentleTimerRef.current) {
+        clearTimeout(pendingGentleTimerRef.current);
+        pendingGentleTimerRef.current = null;
+      }
 
       const thisRunId = ++runIdRef.current;
       if (timerRef.current) clearTimeout(timerRef.current);
       if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
+      stop('meow');
+      stop('purr');
 
       // Step ~8% away, clamped within room boundaries
       const stepDelta = state.facing === 'left' ? 8 : -8;
@@ -303,6 +338,7 @@ export function useCatController({
         ...prev,
         behavior: 'annoyed',
         bubble: 'space',
+        heartBurst: 0,
         x: newX,
         transitionMs: 400,
       }));
@@ -321,18 +357,98 @@ export function useCatController({
       return 'annoyed';
     }
 
-    // Rule 5: Gentle tap sequence: nudging 500ms → happy 900ms (bubble 'hearts') → idle
+    // If another tap arrives while pendingGentle is active → cancel that reward (remove hearts/bubble), show the neutral quick reaction.
+    if (pendingGentleRef.current) {
+      pendingGentleRef.current = false;
+      if (pendingGentleTimerRef.current) {
+        clearTimeout(pendingGentleTimerRef.current);
+        pendingGentleTimerRef.current = null;
+      }
+
+      const thisRunId = ++runIdRef.current;
+      if (timerRef.current) clearTimeout(timerRef.current);
+      if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
+      stop('meow');
+      stop('purr');
+
+      setState((prev) => ({
+        ...prev,
+        behavior: 'nudging',
+        bubble: null,
+        heartBurst: 0,
+        transitionMs: 0,
+      }));
+
+      tapTimerRef.current = setTimeout(() => {
+        if (runIdRef.current === thisRunId) {
+          setState((prev) => ({
+            ...prev,
+            behavior: 'idle',
+            bubble: null,
+            transitionMs: 0,
+          }));
+        }
+      }, 300);
+
+      return 'quick';
+    }
+
+    // interval < 600 ms → quick: no hearts.
+    if (interval < 600) {
+      const thisRunId = ++runIdRef.current;
+      if (timerRef.current) clearTimeout(timerRef.current);
+      if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
+      stop('meow');
+      stop('purr');
+
+      setState((prev) => ({
+        ...prev,
+        behavior: 'nudging',
+        bubble: null,
+        heartBurst: 0,
+        transitionMs: 0,
+      }));
+
+      tapTimerRef.current = setTimeout(() => {
+        if (runIdRef.current === thisRunId) {
+          setState((prev) => ({
+            ...prev,
+            behavior: 'idle',
+            bubble: null,
+            transitionMs: 0,
+          }));
+        }
+      }, 300);
+
+      return 'quick';
+    }
+
+    // interval ≥ 600 ms → gentle: show nudge → happy + hearts immediately (no delay). Remember this tap as "pendingGentle" for 400 ms.
+    pendingGentleRef.current = true;
+    if (pendingGentleTimerRef.current) {
+      clearTimeout(pendingGentleTimerRef.current);
+    }
+    pendingGentleTimerRef.current = setTimeout(() => {
+      pendingGentleRef.current = false;
+      pendingGentleTimerRef.current = null;
+    }, 400);
+
     const thisRunId = ++runIdRef.current;
     if (timerRef.current) clearTimeout(timerRef.current);
     if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
 
+    play('meow');
+
+    // Show nudge immediately with hearts bubble and heart particles right away (no delay)
     setState((prev) => ({
       ...prev,
       behavior: 'nudging',
-      bubble: null,
+      bubble: 'hearts',
+      heartBurst: (prev.heartBurst || 0) + 1,
       transitionMs: 0,
     }));
 
+    // Transition from nudge (400ms) to happy (800ms) → idle
     tapTimerRef.current = setTimeout(() => {
       if (runIdRef.current === thisRunId) {
         setState((prev) => ({
@@ -351,9 +467,9 @@ export function useCatController({
               transitionMs: 0,
             }));
           }
-        }, 900);
+        }, 800);
       }
-    }, 500);
+    }, 400);
 
     return 'happy';
   }, [state.behavior, state.facing, state.x, setBubble]);
@@ -371,6 +487,11 @@ export function useCatController({
       clearTimeout(tapTimerRef.current);
       tapTimerRef.current = null;
     }
+    if (pendingGentleTimerRef.current) {
+      clearTimeout(pendingGentleTimerRef.current);
+      pendingGentleTimerRef.current = null;
+    }
+    pendingGentleRef.current = false;
     if (walkPromiseRef.current) {
       walkPromiseRef.current.reject('cancelled');
       walkPromiseRef.current = null;

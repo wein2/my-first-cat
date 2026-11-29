@@ -28,10 +28,13 @@ export default function CatActor({
   const { state, tap } = cat;
   const isHiding = state.behavior === 'hiding';
   const isSleeping = state.behavior === 'sleeping';
-  const isHappy = state.behavior === 'happy';
 
-  const handleTap = () => {
+  const handleTap = (e) => {
+    e?.stopPropagation?.();
     const res = tap();
+    if (res === 'quick' || res === 'annoyed') {
+      setParticleType(null);
+    }
     onCatTap?.(res, cat);
   };
 
@@ -39,17 +42,30 @@ export default function CatActor({
   const [particleBurst, setParticleBurst] = useState(0);
   const [particleType, setParticleType] = useState(null);
 
+  // Gentle tap heart particles: triggered ONLY via state.heartBurst from useCatController
   useEffect(() => {
-    if (isHappy) {
+    if (state.heartBurst > 0) {
       setParticleType('hearts');
       setParticleBurst((prev) => prev + 1);
-    } else if (isSleeping) {
+    } else {
+      setParticleType((prev) => (prev === 'hearts' ? null : prev));
+    }
+  }, [state.heartBurst]);
+
+  // Behavior-based particles & immediate cancellations:
+  // - Sleeping: spawn 'zzz'
+  // - Annoyed: immediately remove any active particles (including hearts)
+  // - Waking from sleeping: remove 'zzz'
+  useEffect(() => {
+    if (state.behavior === 'sleeping') {
       setParticleType('zzz');
       setParticleBurst((prev) => prev + 1);
-    } else {
+    } else if (state.behavior === 'annoyed') {
       setParticleType(null);
+    } else {
+      setParticleType((prev) => (prev === 'zzz' ? null : prev));
     }
-  }, [isHappy, isSleeping]);
+  }, [state.behavior]);
 
   return (
     <div

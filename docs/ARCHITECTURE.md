@@ -131,12 +131,24 @@ Implementation rules:
   point and foodBowl becomes 'full' → perform eating. Same for water → drinking.
   This is what makes "fill the bowl while the kitten is beside it" work without another tap.
 - `tap()` rules:
-  - If behavior is `sleeping`: no wake-up; show bubble 'zzz' and return `'sleeping'`.
+  - If behavior is `walking`: do nothing and return `'walking'`.
+  - If `sleeping`: no wake-up; show bubble 'zzz' and return `'sleeping'`.
   - If `hiding`: no reward; return `'hiding'` (screen shows the patience message).
-  - Track tap timestamps; if ≥ 4 taps within 2 s → perform `annoyed` (1200 ms, bubble 'space'),
-    step ~8% away, ignore taps for 1.5 s, return `'annoyed'`.
-  - Otherwise → perform `nudging` (500 ms) then `happy` (900 ms) with bubble 'hearts', play
-    meow (throttled), return `'happy'`.
+  - If within the 1.5 s ignore period after annoyance: return `'annoyed'` (no hearts).
+  - Rapid-tap annoyance: track tap timestamps within last 2 s. If ≥ 4 taps within 2 s →
+    immediately remove any heart particles and 'hearts' bubble, perform `annoyed` (1200 ms,
+    bubble 'space'), step ~8% away, ignore taps for 1.5 s, return `'annoyed'`.
+  - Quick tap: a tap coming < 600 ms after the previous tap (and under the annoyance threshold)
+    gets a small neutral reaction (brief nudge, no hearts, no bubble, no meow) and returns `'quick'`.
+  - Double-tap / rapid tap cancellation: if a second tap arrives within 400 ms of a gentle tap,
+    immediately cancel that gentle tap's reward: remove its heart particles and 'hearts' bubble,
+    stop meow and purr sounds, show the neutral quick-tap reaction instead, and return `'quick'`.
+    In Chapter 4 petting, a gentle tap cancelled this way does not count as a pet.
+  - Gentle tap: a tap coming ≥ 600 ms after the previous tap → perform `nudging` (500 ms)
+    then `happy` (900 ms) with bubble 'hearts', heart particles, and meow sound, return `'happy'`.
+    Gentle taps not followed by another tap within 400 ms keep their hearts as normal with no added delay.
+  - Hearts rule: heart particles are ONLY spawned from the gentle-tap path, never on every tap
+    or on every 'happy' behavior.
 - Autonomous scripted moves (e.g. "walks to empty bowl") must not start while a mini-game
   overlay is open or a walk is in progress.
 - Never throw from timers; cleanup everything on unmount.

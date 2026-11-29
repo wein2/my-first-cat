@@ -7,7 +7,7 @@ import Particles from '../components/ui/Particles.jsx';
 import { Card } from '../components/ui/Card.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { FeedbackToast } from '../components/ui/FeedbackToast.jsx';
-import { play } from '../audio/sfx.js';
+import { play, stop } from '../audio/sfx.js';
 import MissionStrip from './ch4/MissionStrip.jsx';
 import FeedingSheet from './ch4/FeedingSheet.jsx';
 import WaterSheet from './ch4/WaterSheet.jsx';
@@ -48,6 +48,8 @@ export default function Chapter4Day() {
   const [roomDimmed, setRoomDimmed] = useState(false);
   const [petCount, setPetCount] = useState(0);
   const lastPetTimeRef = useRef(0);
+  const petConfirmTimerRef = useRef(null);
+  const unconfirmedPetRef = useRef(false);
   const sleepTimerRef = useRef(null);
   const hasWokenUpRef = useRef(false);
   const hasStartedSleepRef = useRef(false);
@@ -97,6 +99,10 @@ export default function Chapter4Day() {
       if (sleepTimerRef.current) {
         clearTimeout(sleepTimerRef.current);
         sleepTimerRef.current = null;
+      }
+      if (petConfirmTimerRef.current) {
+        clearTimeout(petConfirmTimerRef.current);
+        petConfirmTimerRef.current = null;
       }
     };
   }, []);
@@ -539,8 +545,22 @@ export default function Chapter4Day() {
         const now = Date.now();
         const timeSinceLastPet = now - lastPetTimeRef.current;
 
+        // If an unconfirmed gentle pet was pending and a second tap arrives within 400ms (or kitten annoyed/quick):
+        // Cancel the tentative pet, stop purr, decrement count, and show personal space hint.
+        if (unconfirmedPetRef.current && (tapResult === 'quick' || tapResult === 'annoyed' || timeSinceLastPet < 400)) {
+          if (petConfirmTimerRef.current) {
+            clearTimeout(petConfirmTimerRef.current);
+            petConfirmTimerRef.current = null;
+          }
+          unconfirmedPetRef.current = false;
+          stop('purr');
+          setPetCount((prev) => Math.max(0, prev - 1));
+          showToast(fill(CH4.rest.annoyed, state.catName), 'retry');
+          return;
+        }
+
         // Annoyed reaction or tapped too quickly (< 600ms)
-        if (tapResult === 'annoyed' || timeSinceLastPet < 600) {
+        if (tapResult === 'annoyed' || tapResult === 'quick' || timeSinceLastPet < 600) {
           showToast(fill(CH4.rest.annoyed, state.catName), 'retry');
           return;
         }
@@ -548,15 +568,26 @@ export default function Chapter4Day() {
         if (tapResult === 'happy') {
           lastPetTimeRef.current = now;
           play('purr');
-          setPetCount((prev) => {
-            const next = prev + 1;
-            if (next >= 3) {
-              play('success');
-              setStarsBurst((s) => s + 1);
-              setRestPhase('done');
-            }
-            return next;
-          });
+          unconfirmedPetRef.current = true;
+
+          if (petConfirmTimerRef.current) {
+            clearTimeout(petConfirmTimerRef.current);
+          }
+
+          setPetCount((prev) => prev + 1);
+
+          petConfirmTimerRef.current = setTimeout(() => {
+            unconfirmedPetRef.current = false;
+            petConfirmTimerRef.current = null;
+            setPetCount((currentCount) => {
+              if (currentCount >= 3) {
+                play('success');
+                setStarsBurst((s) => s + 1);
+                setRestPhase('done');
+              }
+              return currentCount;
+            });
+          }, 400);
         }
       }
     }

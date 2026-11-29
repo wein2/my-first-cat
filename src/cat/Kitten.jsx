@@ -51,7 +51,13 @@ export default function Kitten({
         </radialGradient>
       </defs>
 
-      <g className="pointer-events-auto cursor-pointer" onClick={onKittenClick}>
+      <g
+        className="pointer-events-auto cursor-pointer"
+        onClick={(e) => {
+          e.stopPropagation();
+          onKittenClick?.(e);
+        }}
+      >
         {isSleeping ? (
           <CurledSleepingKitten
             GINGER={GINGER}

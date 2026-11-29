@@ -9,3 +9,8 @@ export function play(name) {
   // Web Audio stub: safe no-op until Phase 9
   // Supports 'meow', 'success', 'wrong', etc.
 }
+
+export function stop(name) {
+  // Web Audio stub: safe no-op until Phase 9
+  // Supports stopping 'meow', 'purr', etc.
+}
