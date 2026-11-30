@@ -7,23 +7,33 @@ import { createPortal } from 'react-dom';
  * - Rendered through React portal into document.body with z-[1000]
  * - Closes on Escape
  * - Closes on backdrop click
- * - Loose focus trap
+ * - Loose focus trap without stealing focus from child inputs on re-render
  */
-export function Modal({ isOpen, onClose, title, children, className = '' }) {
+export function Modal({
+  isOpen,
+  onClose,
+  title,
+  children,
+  className = '',
+  headerClassName = 'bg-white/40',
+  titleClassName = 'text-lg font-bold',
+}) {
   const modalRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     if (!isOpen) return;
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
-        onClose();
+        onCloseRef.current?.();
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
 
-    // Initial focus on container
+    // Focus container once when opening
     if (modalRef.current) {
       modalRef.current.focus();
     }
@@ -35,7 +45,7 @@ export function Modal({ isOpen, onClose, title, children, className = '' }) {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -57,20 +67,20 @@ export function Modal({ isOpen, onClose, title, children, className = '' }) {
         className={`relative w-full max-w-md max-h-[90dvh] flex flex-col bg-cream rounded-2xl sm:rounded-3xl border-2 border-cocoa/15 shadow-xl text-cocoa overflow-hidden outline-none ${className}`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-cocoa/10 bg-white/40">
-          <h2 className="text-lg font-bold truncate text-cocoa">{title}</h2>
+        <div className={`flex items-center justify-between px-5 py-3.5 border-b border-cocoa/10 shrink-0 ${headerClassName}`}>
+          <h2 className={`truncate text-cocoa ${titleClassName}`}>{title}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="inline-flex items-center justify-center min-w-[48px] min-h-[48px] -mr-2 text-xl rounded-xl text-cocoa hover:bg-cocoa/10 active:scale-95 transition-transform"
+            className="inline-flex items-center justify-center min-w-[48px] min-h-[48px] -mr-2 text-xl rounded-xl text-cocoa hover:bg-cocoa/10 active:scale-95 motion-reduce:transform-none transition-transform shrink-0"
           >
             ✕
           </button>
         </div>
 
         {/* Scrollable Content */}
-        <div className="p-5 overflow-y-auto space-y-4 text-cocoa">
+        <div className="p-5 overflow-y-auto flex-1 space-y-4 text-cocoa">
           {children}
         </div>
       </div>

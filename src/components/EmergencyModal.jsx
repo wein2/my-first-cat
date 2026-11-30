@@ -1,41 +1,55 @@
 import React from 'react';
 import { Modal } from './ui/Modal.jsx';
 import { Card } from './ui/Card.jsx';
-import { EMERGENCY, CH6, UI } from '../config/content.js';
+import { EMERGENCY, CH6 } from '../config/content.js';
 import { CONTACTS, hasAnyContact } from '../config/contacts.js';
 
 export function EmergencyModal({ isOpen, onClose }) {
   const anyContact = hasAnyContact();
+  const hasShelter = Object.values(CONTACTS.shelter).some(Boolean);
+  const hasEmergencyVet = Object.values(CONTACTS.emergencyVet).some(Boolean);
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={`🚨 ${EMERGENCY.title}`}>
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title={`🚨 ${EMERGENCY.title}`}
+      headerClassName="bg-pink py-4 border-b-2 border-cocoa/15"
+      titleClassName="text-xl font-extrabold"
+    >
       <div className="space-y-4 text-cocoa">
         {/* Lead Alert */}
-        <div className="p-3 bg-pink/25 border border-pink rounded-2xl text-sm sm:text-base font-bold">
+        <div className="p-3.5 bg-pink/25 border-2 border-pink rounded-2xl text-sm sm:text-base font-extrabold leading-snug">
           {EMERGENCY.lead}
         </div>
 
         {/* Immediate Signs Card */}
-        <Card className="bg-white/80 border-pink/30 space-y-3">
-          <h3 className="font-extrabold text-sm sm:text-base text-cocoa flex items-center gap-1.5">
-            <span>⚠️</span> {CH6.emergencyCard.title}
+        <Card className="bg-white/90 border-2 border-pink/45 space-y-3">
+          <h3 className="font-extrabold text-sm sm:text-base text-cocoa flex items-center gap-1.5 leading-snug">
+            <span aria-hidden="true">⚠️</span>
+            <span>{CH6.emergencyCard.title}</span>
           </h3>
           <ul className="space-y-2 text-sm">
             {CH6.emergencyCard.items.map((item, idx) => (
-              <li key={idx} className="flex items-start gap-2">
-                <span className="text-base select-none">{item.emoji}</span>
-                <span className="font-medium">{item.text}</span>
+              <li
+                key={idx}
+                className="flex items-center gap-2.5 p-2 rounded-xl bg-pink/15 border border-pink/30"
+              >
+                <span className="text-base select-none shrink-0" aria-hidden="true">
+                  {item.emoji}
+                </span>
+                <span className="font-bold leading-snug">{item.text}</span>
               </li>
             ))}
           </ul>
         </Card>
 
         {/* Advice Section */}
-        <Card className="space-y-2">
-          <h3 className="font-bold text-sm sm:text-base text-cocoa">
+        <Card className="bg-white/90 border border-cocoa/15 space-y-2">
+          <h3 className="font-extrabold text-sm sm:text-base text-cocoa">
             {CH6.emergencyCard.adviceTitle}
           </h3>
-          <ul className="list-disc list-inside space-y-1 text-sm font-medium text-cocoa/90">
+          <ul className="list-disc list-inside space-y-1.5 text-sm font-medium text-cocoa/90">
             {CH6.emergencyCard.advice.map((item, idx) => (
               <li key={idx}>{item}</li>
             ))}
@@ -43,56 +57,61 @@ export function EmergencyModal({ isOpen, onClose }) {
         </Card>
 
         {/* Never Warning */}
-        <div className="p-3 bg-ginger/20 border border-ginger/40 rounded-2xl text-xs sm:text-sm font-bold text-cocoa">
-          {CH6.emergencyCard.never}
+        <div className="p-3.5 bg-ginger/25 border-2 border-ginger/55 rounded-2xl text-xs sm:text-sm font-extrabold text-cocoa leading-relaxed">
+          ⚠️ {CH6.emergencyCard.never}
         </div>
 
         {/* Contacts Section */}
-        <Card className="space-y-2">
-          <h3 className="font-bold text-sm sm:text-base text-cocoa">
+        <Card className="bg-white/90 border border-cocoa/15 space-y-2">
+          <h3 className="font-extrabold text-sm sm:text-base text-cocoa">
             {EMERGENCY.contactsTitle}
           </h3>
           {!anyContact ? (
-            <p className="text-sm font-medium text-cocoa/80 italic bg-cocoa/5 p-3 rounded-xl border border-cocoa/10">
+            <p className="text-sm font-medium text-cocoa/80 italic bg-cocoa/5 p-3 rounded-xl border border-cocoa/10 leading-relaxed">
               {EMERGENCY.notConfigured}
             </p>
           ) : (
             <div className="space-y-3 text-sm">
-              {/* Shelter */}
-              {(CONTACTS.shelter.name || CONTACTS.shelter.phone || CONTACTS.shelter.email) && (
-                <div className="p-2.5 bg-white/50 rounded-xl space-y-1">
-                  <div className="font-bold">{CONTACTS.shelter.name || 'Shelter'}</div>
+              {hasShelter && (
+                <div className="p-3 bg-cream/60 rounded-xl border border-cocoa/10 space-y-1">
+                  {CONTACTS.shelter.name && <div className="font-extrabold">{CONTACTS.shelter.name}</div>}
                   {CONTACTS.shelter.phone && (
                     <div>
-                      <a href={`tel:${CONTACTS.shelter.phone}`} className="text-sage font-bold underline">
+                      <a href={`tel:${CONTACTS.shelter.phone}`} className="text-cocoa font-bold underline">
                         📞 {CONTACTS.shelter.phone}
                       </a>
                     </div>
                   )}
                   {CONTACTS.shelter.email && (
                     <div>
-                      <a href={`mailto:${CONTACTS.shelter.email}`} className="text-sage font-bold underline">
+                      <a href={`mailto:${CONTACTS.shelter.email}`} className="text-cocoa font-bold underline">
                         ✉️ {CONTACTS.shelter.email}
                       </a>
                     </div>
                   )}
-                  {CONTACTS.shelter.address && <div className="text-xs text-cocoa/70">{CONTACTS.shelter.address}</div>}
+                  {CONTACTS.shelter.website && (
+                    <div>
+                      <a href={CONTACTS.shelter.website} target="_blank" rel="noreferrer" className="text-cocoa font-bold underline">
+                        🌐 {CONTACTS.shelter.website}
+                      </a>
+                    </div>
+                  )}
+                  {CONTACTS.shelter.address && <div className="text-xs text-cocoa/75">{CONTACTS.shelter.address}</div>}
                 </div>
               )}
 
-              {/* Emergency Vet */}
-              {(CONTACTS.emergencyVet.name || CONTACTS.emergencyVet.phone) && (
-                <div className="p-2.5 bg-white/50 rounded-xl space-y-1">
-                  <div className="font-bold">{CONTACTS.emergencyVet.name || 'Emergency Vet'}</div>
+              {hasEmergencyVet && (
+                <div className="p-3 bg-pink/15 rounded-xl border border-pink/35 space-y-1">
+                  {CONTACTS.emergencyVet.name && <div className="font-extrabold">{CONTACTS.emergencyVet.name}</div>}
                   {CONTACTS.emergencyVet.phone && (
                     <div>
-                      <a href={`tel:${CONTACTS.emergencyVet.phone}`} className="text-pink font-bold underline">
+                      <a href={`tel:${CONTACTS.emergencyVet.phone}`} className="text-cocoa font-bold underline">
                         📞 {CONTACTS.emergencyVet.phone}
                       </a>
                     </div>
                   )}
-                  {CONTACTS.emergencyVet.hours && <div className="text-xs text-cocoa/80">🕒 {CONTACTS.emergencyVet.hours}</div>}
-                  {CONTACTS.emergencyVet.address && <div className="text-xs text-cocoa/70">{CONTACTS.emergencyVet.address}</div>}
+                  {CONTACTS.emergencyVet.hours && <div className="text-xs font-semibold text-cocoa/85">🕒 {CONTACTS.emergencyVet.hours}</div>}
+                  {CONTACTS.emergencyVet.address && <div className="text-xs text-cocoa/75">{CONTACTS.emergencyVet.address}</div>}
                 </div>
               )}
             </div>
@@ -100,7 +119,7 @@ export function EmergencyModal({ isOpen, onClose }) {
         </Card>
 
         {/* Disclaimer */}
-        <p className="text-xs text-cocoa/60 text-center italic">
+        <p className="text-xs text-cocoa/65 text-center italic leading-relaxed">
           {CH6.emergencyCard.disclaimer}
         </p>
       </div>

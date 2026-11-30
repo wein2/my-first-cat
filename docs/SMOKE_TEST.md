@@ -8,5 +8,6 @@
 - Ch4 Rest: Yawns at bed; sleep ignores taps; slow pets = 💕, double tap = mild annoyed (no pet).
 - Ch5: TimeJumps (+15%); 3-layer carrier; interactive vax Room quiz; restless pace+present+roll; cone + aftercare; spay Room quiz.
 - Ch6: Intro 'unwell' pose; 3 scenarios (urinary = hesitating+alert, lily pot); cat tap no-op; 🚨 help.
-- Modals/Guide/Emergency: Render above room on Ch1–6 & finish screen; Escape closes.
-- Persistence & Console: Refresh resumes current chapter/step (incl. mid-pace); zero console errors.
+- Ch7: Corner kitten hops on ticks; "I promise" gated until all 10 ticked; graduation walk-in + nudge + 💕 burst + cat.tap() rules; persists on refresh; Restart opens confirm dialog.
+- Guide & Emergency: TopBar fits 360px & 390px ("🚨 Emergency", ≥48px targets); Guide & Emergency open from Ch1–7 & graduation above room without changing progress; Guide search ("litter" matches, "zzzz" no-results), 16 accordions & review footer; Escape closes.
+- Persistence & Console: Refresh resumes current chapter/step (incl. mid-pace & graduation); zero console errors.

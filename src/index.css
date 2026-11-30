@@ -853,6 +853,40 @@
   width: 31.7% !important;
 }
 
+/* Chapter 7 corner hop & graduation stage grown kitten size (159px) */
+@keyframes corner-kitten-hop {
+  0%, 100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  40% {
+    transform: translateY(-10px) scale(1.04, 0.96);
+  }
+  70% {
+    transform: translateY(-3px) scale(0.99, 1.01);
+  }
+}
+
+.animate-kitten-hop {
+  animation: corner-kitten-hop 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@keyframes confetti-drift {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(6deg);
+  }
+}
+
+.animate-confetti-drift {
+  animation: confetti-drift 3.2s ease-in-out infinite;
+}
+
+.graduation-stage [data-testid="cat-actor"] {
+  width: 159px !important;
+}
+
 /* ==========================================================================
    Reduced Motion Support
    Requirement: Disable kitten keyframes while keeping the poses intact.
@@ -903,7 +937,9 @@
   .box-peeking-cat,
   .animate-fade-in,
   .calendar-flip-sheet,
-  .animate-tick-pop {
+  .animate-tick-pop,
+  .animate-kitten-hop,
+  .animate-confetti-drift {
     animation: none !important;
   }
 
@@ -951,7 +987,9 @@
 .reduce-motion .box-peeking-cat,
 .reduce-motion .animate-fade-in,
 .reduce-motion .calendar-flip-sheet,
-.reduce-motion .animate-tick-pop {
+.reduce-motion .animate-tick-pop,
+.reduce-motion .animate-kitten-hop,
+.reduce-motion .animate-confetti-drift {
   animation: none !important;
 }
 

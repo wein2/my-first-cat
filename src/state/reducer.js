@@ -199,13 +199,18 @@ export function gameReducer(state, action) {
       };
     }
 
-    case ACTIONS.FINISH_GAME:
+    case ACTIONS.FINISH_GAME: {
+      const nextChapters = state.completedChapters.includes(7)
+        ? state.completedChapters
+        : [...state.completedChapters, 7].sort((a, b) => a - b);
       return {
         ...state,
+        completedChapters: nextChapters,
         chapter: 8,
         step: 0,
         completed: true,
       };
+    }
 
     case ACTIONS.TOGGLE_SOUND:
       return {

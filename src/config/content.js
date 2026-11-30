@@ -32,6 +32,10 @@ export const UI = {
   notQuite: 'Not quite',
   simulationNote:
     'This is an educational game. Thought bubbles and scenarios are game cues, not medical signs or diagnoses.',
+  // TODO(review): Short TopBar labels
+  progressLabel: 'Progress',
+  guideShort: 'Guide',
+  emergencyShort: 'Emergency',
 };
 
 export const CHAPTERS = [
@@ -460,6 +464,8 @@ export const CH7 = {
   restart: 'Restart Game',
   notApproval:
     'Completing this game shows you took part in our cat-care learning. It is not official approval to adopt — the shelter will guide you through its adoption process.',
+  // TODO(review): Chapter 7 checklist submit button label
+  promiseButton: 'I promise',
 };
 
 // -----------------------------------------------------------------------------
