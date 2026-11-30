@@ -585,3 +585,10 @@ export const EMERGENCY = {
 export const CREDITS = {
   music: null,
 };
+
+// TODO(review): Cat Beach Penang adoption event welcome splash copy
+export const EVENT_COPY = {
+  splashWelcome: 'Welcome to the Cat Beach Penang adoption event!',
+  splashLead: 'Learn how to care for a cat by adopting a virtual kitten.',
+  splashStart: 'Start',
+};

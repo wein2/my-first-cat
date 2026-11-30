@@ -117,8 +117,8 @@ export default function Chapter1Meet() {
     <div className="flex-1 flex flex-col justify-between p-4 max-w-md mx-auto w-full select-none">
       {/* Step 0 & 1: Shelter scene */}
       <div className="flex-1 flex flex-col items-center justify-center relative">
-        {/* Event Logo (Step 0 only, above intro card, no border or background) */}
-        {currentStep === 0 && EVENT.showLogo && (
+        {/* Event Logo (Step 0 only when splash is off; moved to splash when showSplash is on) */}
+        {currentStep === 0 && EVENT.showLogo && !EVENT.showSplash && (
           <img
             src={logoUrl}
             alt={EVENT.logoAlt}
