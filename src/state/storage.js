@@ -67,6 +67,8 @@ export function loadState() {
         ? parsed.completedChapters
         : [],
       checklist: Array.isArray(parsed.checklist) ? parsed.checklist : [],
+      soundOn: typeof parsed.soundOn === 'boolean' ? parsed.soundOn : initialState.soundOn,
+      musicOn: typeof parsed.musicOn === 'boolean' ? parsed.musicOn : initialState.musicOn,
     };
   } catch (err) {
     console.warn('Failed to parse saved game state. Reverting to initial state.', err);

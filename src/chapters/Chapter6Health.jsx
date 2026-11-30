@@ -6,6 +6,7 @@ import Kitten from '../cat/Kitten.jsx';
 import { Card } from '../components/ui/Card.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { ChoiceQuiz } from '../components/ui/ChoiceQuiz.jsx';
+import { play } from '../audio/sfx.js';
 import LilyPot from './ch6/LilyPot.jsx';
 import EmergencyCard from './ch6/EmergencyCard.jsx';
 
@@ -55,6 +56,7 @@ export default function Chapter6Health({ onOpenEmergency }) {
   };
 
   const handleCompleteChapter = () => {
+    play('success');
     dispatch({ type: actions.COMPLETE_CHAPTER, payload: 6 });
   };
 

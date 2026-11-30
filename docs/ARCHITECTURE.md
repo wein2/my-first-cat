@@ -68,6 +68,7 @@ src/
   checklist: [],           // ids of ticked commitments
   completed: false,
   soundOn: true,
+  musicOn: true,
 }
 ```
 
@@ -85,7 +86,7 @@ Rules:
 `SET_NAME, GO_TO_CHAPTER, NEXT_STEP, SET_STEP, COMPLETE_CHAPTER, TOGGLE_SHOP_ITEM,
 SHOP_PASSED, PLACE_ITEM, FIND_DANGER, SET_SETTLED, SET_OBJECT, COMPLETE_TASK,
 RECORD_QUIZ (only records the FIRST attempt per id), TOGGLE_CHECKLIST, FINISH_GAME,
-TOGGLE_SOUND, RESET`
+TOGGLE_SOUND, TOGGLE_MUSIC, RESET`
 
 `COMPLETE_CHAPTER(n)` adds n to completedChapters, sets `chapter = n + 1`, `step = 0`.
 
@@ -198,10 +199,17 @@ export const ROOM_OBJECTS = [
 ```
 Room is a fixed-aspect box (e.g. aspect-[3/4]) so % positions are stable on all screens.
 
-## 7. Audio (`audio/sfx.js`)
-- `initAudio()` called on first user tap (creates AudioContext). Before that, sounds no-op.
-- `play(name)` where name ∈ `meow, meowHungry, purr, eat, drink, scratch, success, wrong, pop`.
-- All synthesized with OscillatorNode/GainNode/noise buffers (meow = pitch glide ~500→800→450 Hz
-  with a lowpass; purr = low (~25 Hz) amplitude-modulated noise, 1.2 s; success = 2–3 note arpeggio).
-- Per-sound throttle (e.g. meow at most once per 800 ms). Only one purr at a time.
-- Respects `soundOn`. Everything wrapped in try/catch — audio failures are silent.
+## 7. Audio (`audio/sfx.js`, `audio/synth.js`, `audio/music.js`)
+- `initAudio()` called on first user tap (creates/resumes shared `AudioContext`). Before that, audio no-ops.
+- `play(name)` where name ∈ `meow, meowHungry, calling, purr, eat, drink, scratch, success, wrong, pop`.
+- Synthesized sounds use OscillatorNode/GainNode/BiquadFilterNode/noise buffers (meow = pitch glide ~500→800→450 Hz
+  with a lowpass; purr = low (~25 Hz) amplitude-modulated noise, 1.2 s; success = 2–3 note arpeggio; wrong = soft gentle tone).
+- File-based SFX (`calling`): loads `${import.meta.env.BASE_URL}sounds/cat-calling.mp3` lazily only when the Chapter 5
+  sterilization intro screen opens; plays at volume ~0.4 with short fade-in/out, non-overlapping, stopping immediately on
+  Continue/unmount/mute. If loading or decoding fails, silently falls back to synthesized `meow`.
+- Background music (`audio/music.js`): loads `${import.meta.env.BASE_URL}sounds/music.mp3` lazily after the first user tap
+  and loops gaplessly via Web Audio (`AudioBufferSourceNode` with `loop = true`) at volume ~0.25 (2 s fade-in). Controlled
+  independently via `musicOn` (`TOGGLE_MUSIC`); ducks to ~0.08 while `calling` plays; fades to silence on Chapter 6 scenario
+  screens and while `EmergencyModal` is open; pauses when the browser tab is hidden and resumes when visible; fails silently.
+- Per-sound throttle (e.g. meow at most once per 800 ms). Only one purr or calling sound at a time.
+- Respects `soundOn` (SFX) and `musicOn` (music) independently. Everything wrapped in try/catch — audio failures are silent.

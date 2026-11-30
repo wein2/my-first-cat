@@ -5,6 +5,7 @@ import { MEDICAL_MILESTONES, MEDICAL_DISCLAIMER } from '../config/medical.js';
 import Kitten from '../cat/Kitten.jsx';
 import { Card } from '../components/ui/Card.jsx';
 import { Button } from '../components/ui/Button.jsx';
+import { play } from '../audio/sfx.js';
 import TimeJump from './ch5/TimeJump.jsx';
 import CarrierSvg from './ch5/CarrierSvg.jsx';
 import VetClinicScene from './ch5/VetClinicScene.jsx';
@@ -34,6 +35,7 @@ export default function Chapter5Grow() {
   const handleCompleteChapter = () => {
     if (isFinishing) return;
     setIsFinishing(true);
+    play('success');
     dispatch({ type: actions.COMPLETE_CHAPTER, payload: 5 });
   };
 

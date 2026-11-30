@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { ROOM_OBJECTS, ROOM_POINTS } from '../config/room.js';
 import { useCatController } from '../cat/useCatController.js';
+import { play, stop } from '../audio/sfx.js';
 import CatActor from '../cat/CatActor.jsx';
 import FoodBowl from './objects/FoodBowl.jsx';
 import WaterBowl from './objects/WaterBowl.jsx';
@@ -76,6 +77,32 @@ export default function Room({
       }
     }
   }, [cat, catRef]);
+
+  // Behavior-driven SFX loops (eat, drink, scratch); silent for yawning/rolling/unwell/sleeping/annoyed
+  useEffect(() => {
+    const b = cat.state.behavior;
+    if (b === 'eating') {
+      play('eat');
+      return () => stop('eat');
+    }
+    if (b === 'drinking') {
+      play('drink');
+      return () => stop('drink');
+    }
+    if (b === 'scratching') {
+      play('scratch');
+      return () => stop('scratch');
+    }
+    return undefined;
+  }, [cat.state.behavior]);
+
+  // Stop any active room SFX loops on unmount
+  useEffect(() => () => {
+    stop('eat');
+    stop('drink');
+    stop('scratch');
+    stop('purr');
+  }, []);
 
   // Object click handler
   const handleObjectClick = (id) => {
@@ -285,7 +312,7 @@ export default function Room({
       })}
 
       {/* 3. CAT ACTOR */}
-      <CatActor cat={cat} onCatTap={onCatTap} cone={catCone} />
+      <CatActor cat={cat} catName={catName} onCatTap={onCatTap} cone={catCone} />
 
       {/* 4. OVERLAYS / CHILDREN */}
       {children && (

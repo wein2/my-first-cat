@@ -22,6 +22,7 @@ export const initialState = {
   checklist: [],           // ids of ticked commitments
   completed: false,
   soundOn: true,
+  musicOn: true,
 };
 
 export const ACTIONS = {
@@ -41,6 +42,7 @@ export const ACTIONS = {
   TOGGLE_CHECKLIST: 'TOGGLE_CHECKLIST',
   FINISH_GAME: 'FINISH_GAME',
   TOGGLE_SOUND: 'TOGGLE_SOUND',
+  TOGGLE_MUSIC: 'TOGGLE_MUSIC',
   RESET: 'RESET',
 };
 
@@ -216,6 +218,12 @@ export function gameReducer(state, action) {
       return {
         ...state,
         soundOn: !state.soundOn,
+      };
+
+    case ACTIONS.TOGGLE_MUSIC:
+      return {
+        ...state,
+        musicOn: !state.musicOn,
       };
 
     case ACTIONS.RESET:

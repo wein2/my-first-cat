@@ -3,7 +3,7 @@ import { CH5, UI } from '../../config/content.js';
 import Room from '../../room/Room.jsx';
 import { Card } from '../../components/ui/Card.jsx';
 import { Button } from '../../components/ui/Button.jsx';
-import { play } from '../../audio/sfx.js';
+import { play, stop, preloadSound } from '../../audio/sfx.js';
 
 const LOCAL_ROOM_OBJECTS = {
   foodBowl: 'empty',
@@ -50,7 +50,13 @@ export default function SterilizationIntroStep({ catName, onContinue }) {
       clearTimeout(timerRef.current);
       timerRef.current = null;
     }
+    stop('calling');
     catRef.current?.cancel?.();
+  }, []);
+
+  // Preload cat-calling.mp3 lazily ONLY when this screen mounts
+  useEffect(() => {
+    preloadSound('calling');
   }, []);
 
   useEffect(() => {
@@ -73,14 +79,16 @@ export default function SterilizationIntroStep({ catName, onContinue }) {
           const cat = catRef.current;
           if (!cat) break;
 
-          const leg = PACE_STEPS[idx % PACE_STEPS.length];
+          const stepInLoop = idx % PACE_STEPS.length;
+          const leg = PACE_STEPS[stepInLoop];
           idx += 1;
 
           await cat.walkTo(leg.point);
           if (runIdRef.current !== myRunId) break;
 
-          if (leg.action === 'meowing' || leg.action === 'presenting') {
-            play('meow');
+          // Play recorded 'calling' sound (with silent meow fallback) at most once per 4-step loop; rolling is silent
+          if (stepInLoop === 0) {
+            play('calling');
           }
           cat.perform(leg.action, { ms: leg.ms, next: 'idle' });
 

@@ -8,6 +8,15 @@
     color: #51453D;
     font-family: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  [role="button"]:focus-visible,
+  [role="checkbox"]:focus-visible {
+    outline: 2px solid #51453D !important;
+    outline-offset: 2px;
+  }
 }
 
 /* ==========================================================================
@@ -939,8 +948,14 @@
   .calendar-flip-sheet,
   .animate-tick-pop,
   .animate-kitten-hop,
-  .animate-confetti-drift {
+  .animate-confetti-drift,
+  .animate-bounce,
+  .animate-pulse {
     animation: none !important;
+  }
+
+  [data-testid="cat-actor"] {
+    transition: none !important;
   }
 
   .kitten--yawning .kitten-anim-head {
@@ -989,12 +1004,14 @@
 .reduce-motion .calendar-flip-sheet,
 .reduce-motion .animate-tick-pop,
 .reduce-motion .animate-kitten-hop,
-.reduce-motion .animate-confetti-drift {
+.reduce-motion .animate-confetti-drift,
+.reduce-motion .animate-bounce,
+.reduce-motion .animate-pulse {
   animation: none !important;
 }
 
 .reduce-motion [data-testid="cat-actor"] {
-  transition-duration: 0.01ms !important;
+  transition: none !important;
 }
 
 .reduce-motion .kitten--yawning .kitten-anim-head {

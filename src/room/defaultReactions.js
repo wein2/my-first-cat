@@ -13,6 +13,8 @@
  * - leaving point → bed/hiding box set back to 'vacant'
  */
 
+import { play } from '../audio/sfx.js';
+
 let isSteppingBackFromLitter = false;
 
 export const defaultReactions = {
@@ -36,6 +38,7 @@ export const defaultReactions = {
             updateObject?.('foodBowl', 'empty');
           }, 2000);
         } else {
+          play('meowHungry');
           cat.perform('meowing', { ms: 1500, bubble: 'food', next: 'idle' });
         }
         break;
@@ -46,6 +49,7 @@ export const defaultReactions = {
         if (water === 'full') {
           cat.perform('drinking', { ms: 2000, next: 'idle' });
         } else {
+          play('meowHungry');
           cat.perform('meowing', { ms: 1500, bubble: 'water', next: 'idle' });
         }
         break;

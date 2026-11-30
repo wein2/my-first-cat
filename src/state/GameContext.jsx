@@ -7,6 +7,8 @@ const GameContext = createContext(null);
 export function GameProvider({ children }) {
   const [state, dispatch] = useReducer(gameReducer, null, loadState);
   const saveTimeoutRef = useRef(null);
+  const latestStateRef = useRef(state);
+  latestStateRef.current = state;
 
   // Debounced auto-save on state change (300ms)
   useEffect(() => {
@@ -15,6 +17,7 @@ export function GameProvider({ children }) {
     }
 
     saveTimeoutRef.current = setTimeout(() => {
+      saveTimeoutRef.current = null;
       saveState(state);
     }, 300);
 
@@ -24,6 +27,23 @@ export function GameProvider({ children }) {
       }
     };
   }, [state]);
+
+  // Flush any pending debounced save immediately on page reload/close
+  useEffect(() => {
+    const flushPendingSave = () => {
+      if (saveTimeoutRef.current) {
+        clearTimeout(saveTimeoutRef.current);
+        saveTimeoutRef.current = null;
+        saveState(latestStateRef.current);
+      }
+    };
+    window.addEventListener('beforeunload', flushPendingSave);
+    window.addEventListener('pagehide', flushPendingSave);
+    return () => {
+      window.removeEventListener('beforeunload', flushPendingSave);
+      window.removeEventListener('pagehide', flushPendingSave);
+    };
+  }, []);
 
   const resetGame = () => {
     clearState();

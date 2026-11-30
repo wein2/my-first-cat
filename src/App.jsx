@@ -1,6 +1,8 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import { useGame } from './state/GameContext.jsx';
 import { UI } from './config/content.js';
+import { initAudio, setSoundEnabled } from './audio/sfx.js';
+import { setMusicEnabled, setMusicSilenced } from './audio/music.js';
 import { TopBar } from './components/TopBar.jsx';
 import { Button } from './components/ui/Button.jsx';
 import { Modal } from './components/ui/Modal.jsx';
@@ -16,7 +18,6 @@ import Chapter6Health from './chapters/Chapter6Health.jsx';
 import Chapter7Ready from './chapters/Chapter7Ready.jsx';
 
 export default function App() {
-  // Check for ?dev=1 query parameter
   const searchParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
   const isDev = searchParams ? searchParams.get('dev') === '1' : false;
 
@@ -36,6 +37,35 @@ function GameShell() {
   const currentChapterId = state.chapter;
   const isFinished = currentChapterId >= 8 || state.completed;
 
+  // Sync SFX and Music toggles before and after user gestures
+  setSoundEnabled(state.soundOn !== false);
+  setMusicEnabled(state.musicOn !== false);
+
+  // Fade music to silence during Chapter 6 scenario screens (steps 1-3) and while EmergencyModal is open
+  const isCh6Scenario =
+    !isFinished && currentChapterId === 6 && (state.step || 0) >= 1 && (state.step || 0) <= 3;
+  const shouldSilenceMusic = showEmergency || isCh6Scenario;
+
+  useEffect(() => {
+    setMusicSilenced(shouldSilenceMusic);
+  }, [shouldSilenceMusic]);
+
+  // One-time capture listener to unlock Web Audio & start lazy music on first user gesture
+  useEffect(() => {
+    const unlock = (e) => {
+      if (e.type === 'keydown' && e.key === 'Tab') return;
+      initAudio();
+      window.removeEventListener('pointerdown', unlock, true);
+      window.removeEventListener('keydown', unlock, true);
+    };
+    window.addEventListener('pointerdown', unlock, true);
+    window.addEventListener('keydown', unlock, true);
+    return () => {
+      window.removeEventListener('pointerdown', unlock, true);
+      window.removeEventListener('keydown', unlock, true);
+    };
+  }, []);
+
   const handleOpenReset = useCallback(() => setShowResetConfirm(true), []);
   const handleCloseReset = useCallback(() => setShowResetConfirm(false), []);
   const handleOpenGuide = useCallback(() => setShowGuide(true), []);
@@ -50,14 +80,12 @@ function GameShell() {
 
   return (
     <div className="min-h-dvh flex flex-col bg-cream text-cocoa max-w-md mx-auto shadow-md">
-      {/* TopBar */}
       <TopBar
         onRequestReset={handleOpenReset}
         onRequestEmergency={handleOpenEmergency}
         onRequestGuide={handleOpenGuide}
       />
 
-      {/* Main Chapter Content */}
       <main className="flex-1 flex flex-col transition-opacity duration-300 motion-reduce:transition-none">
         {!isFinished && currentChapterId === 1 ? (
           <Chapter1Meet />
@@ -79,7 +107,6 @@ function GameShell() {
         )}
       </main>
 
-      {/* Reusable Reset Confirmation Dialog */}
       <Modal
         isOpen={showResetConfirm}
         onClose={handleCloseReset}
@@ -108,17 +135,8 @@ function GameShell() {
         </div>
       </Modal>
 
-      {/* Global Guide Modal */}
-      <GuideModal
-        isOpen={showGuide}
-        onClose={handleCloseGuide}
-      />
-
-      {/* Global Emergency Modal */}
-      <EmergencyModal
-        isOpen={showEmergency}
-        onClose={handleCloseEmergency}
-      />
+      <GuideModal isOpen={showGuide} onClose={handleCloseGuide} />
+      <EmergencyModal isOpen={showEmergency} onClose={handleCloseEmergency} />
     </div>
   );
 }

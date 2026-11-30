@@ -38,6 +38,7 @@ export default function ArrangeStep({ onComplete }) {
 
   const handleSelectTrayItem = (itemId) => {
     if (isAdvancing) return;
+    play('pop');
     setSelectedItemId((prev) => (prev === itemId ? null : itemId));
   };
 
@@ -82,11 +83,12 @@ export default function ArrangeStep({ onComplete }) {
     }
 
     // 4. Valid placement
+    const willCompleteAll = unplacedItems.length === 1;
     dispatch({
       type: actions.PLACE_ITEM,
       payload: { itemId: currentItem.id, zoneId: zone.id },
     });
-    play('pop');
+    play(willCompleteAll ? 'success' : 'pop');
     setRecentlyPlacedZone(zone.id);
     showToast(currentItem.good, 'success');
     setSelectedItemId(null);

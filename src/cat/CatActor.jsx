@@ -22,6 +22,7 @@ import Particles from '../components/ui/Particles.jsx';
  */
 export default function CatActor({
   cat,
+  catName,
   onCatTap,
   cone = false,
   className = '',
@@ -29,6 +30,11 @@ export default function CatActor({
   const { state, tap } = cat;
   const isHiding = state.behavior === 'hiding';
   const isSleeping = state.behavior === 'sleeping';
+  const displayName = catName && catName.trim() ? catName.trim() : 'your kitten';
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ||
+      (typeof document !== 'undefined' && Boolean(document.querySelector('.reduce-motion'))));
 
   const handleTap = (e) => {
     e?.stopPropagation?.();
@@ -81,14 +87,14 @@ export default function CatActor({
         width: '24%',
         aspectRatio: '1 / 1',
         transform: 'translate(-50%, -85%)',
-        transition: state.transitionMs > 0
+        transition: state.transitionMs > 0 && !prefersReducedMotion
           ? `left ${state.transitionMs}ms linear, top ${state.transitionMs}ms linear`
           : 'none',
         zIndex: (state.behavior === 'sleeping' && (state.at === 'bed' || Math.abs(state.y - 52) < 4))
           ? 55
           : Math.round(state.y),
       }}
-      aria-label={`Kitten, currently ${state.behavior}`}
+      aria-label={`Pet ${displayName}`}
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {

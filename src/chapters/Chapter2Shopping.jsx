@@ -43,6 +43,7 @@ export default function Chapter2Shopping() {
 
   const handleToggleItem = (itemId) => {
     if (isCheckingBasket) return;
+    play('pop');
     dispatch({ type: actions.TOGGLE_SHOP_ITEM, payload: itemId });
   };
 

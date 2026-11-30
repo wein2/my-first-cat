@@ -142,7 +142,7 @@ export default function GraduationView({ onOpenGuide, onRequestReset }) {
 
         <div aria-hidden="true" className="absolute bottom-2.5 left-1/2 -translate-x-1/2 w-48 h-7 rounded-[100%] bg-sage/30 border-2 border-sage/50 pointer-events-none" />
 
-        <CatActor cat={cat} cone={false} onCatTap={handleCatTap} />
+        <CatActor cat={cat} catName={state.catName} cone={false} onCatTap={handleCatTap} />
 
         {entranceBurst > 0 && (
           <div aria-hidden="true" className="absolute left-1/2 top-[56%] w-[159px] h-[159px] -translate-x-1/2 -translate-y-1/2 pointer-events-none z-30">

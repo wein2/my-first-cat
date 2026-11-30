@@ -104,6 +104,11 @@ export default function Chapter4Day() {
         clearTimeout(petConfirmTimerRef.current);
         petConfirmTimerRef.current = null;
       }
+      stop('purr');
+      stop('eat');
+      stop('drink');
+      stop('scratch');
+      stop('meowHungry');
     };
   }, []);
 
@@ -206,12 +211,14 @@ export default function Chapter4Day() {
         if (currentMission === 'feeding') {
           await cat.walkTo('foodBowl');
           if (cancelled) return;
+          play('meowHungry');
           cat.perform('meowing', { ms: 1500, bubble: 'food' });
           await new Promise((resolve) => addTimer(resolve, 1500));
           if (cancelled) return;
         } else if (currentMission === 'water') {
           await cat.walkTo('waterBowl');
           if (cancelled) return;
+          play('meowHungry');
           cat.perform('meowing', { ms: 1500, bubble: 'water' });
           await new Promise((resolve) => addTimer(resolve, 1500));
           if (cancelled) return;
@@ -413,7 +420,6 @@ export default function Chapter4Day() {
     try {
       if (cat) {
         await cat.walkTo('scratchingPost');
-        play('scratch');
         cat.perform('scratching', { ms: 2000 });
         await new Promise((resolve) => addTimer(resolve, 2000));
         cat.perform('happy', { ms: 1200, bubble: 'hearts' });

@@ -29,12 +29,23 @@ export default function CelebrationOverlay({
 
       <Card className="relative max-w-sm w-full bg-white/95 border-4 border-ginger/50 rounded-3xl p-5 shadow-2xl space-y-4 text-center overflow-hidden z-10">
         {/* Happy Kitten Actor */}
-        <div className="w-28 h-28 mx-auto relative flex items-center justify-center">
+        <div
+          role="button"
+          tabIndex={0}
+          aria-label={`Pet ${catName && catName.trim() ? catName.trim() : 'your kitten'}`}
+          onClick={() => play('purr')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              play('purr');
+            }
+          }}
+          className="w-28 h-28 mx-auto relative flex items-center justify-center rounded-2xl cursor-pointer"
+        >
           <Kitten
             behavior="happy"
             size={120}
-            className="w-full h-full cursor-pointer"
-            onClick={() => play('purr')}
+            className="w-full h-full"
           />
         </div>
 

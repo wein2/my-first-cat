@@ -24,6 +24,9 @@ export const UI = {
   emergency: 'Emergency help',
   soundOn: 'Sound on',
   soundOff: 'Sound off',
+  // TODO(review): Music toggle labels
+  musicOn: 'Music on',
+  musicOff: 'Music off',
   reset: 'Restart game',
   resetConfirm: 'Restart from the beginning? Your progress will be erased.',
   resetYes: 'Yes, restart',
@@ -566,4 +569,8 @@ export const EMERGENCY = {
   contactsTitle: 'Contacts',
   notConfigured: 'Contact details have not been set up yet. Call your regular vet or nearest 24-hour emergency vet.',
   // The modal also renders CH6.emergencyCard items, advice and the "never" line.
+};
+
+export const CREDITS = {
+  music: null,
 };

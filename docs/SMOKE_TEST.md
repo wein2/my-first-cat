@@ -1,13 +1,13 @@
 # Smoke Test Checklist
-- Ch1: Tap directly on kitten → naming card; adopt advances to Ch2.
+- Ch1: Tap directly on kitten → 'meow' + naming card; adopt advances to Ch2.
 - Ch2: Wrong basket shows missing/distractor explanations; right basket passes.
 - Ch3: Place items, spot 4 dangers; right quiz makes 1 kitten emerge (no duplicate).
-- Ch4 Feed/Water: Bowl-center tap opens sheet; kitten eats/drinks automatically.
+- Ch4 Feed/Water: Bowl-center tap opens sheet; kitten eats/drinks automatically with 'eat'/'drink' SFX.
 - Ch4 Litter: Scoop + steps keep litter tray clean; kitten uses tray happily.
-- Ch4 Play: 3 toy catches trigger lessons; optional post scratch works.
-- Ch4 Rest: Yawns at bed; sleep ignores taps; slow pets = 💕, double tap = mild annoyed (no pet).
-- Ch5: TimeJumps (+15%); 3-layer carrier; interactive vax Room quiz; restless pace+present+roll; cone + aftercare; spay Room quiz.
-- Ch6: Intro 'unwell' pose; 3 scenarios (urinary = hesitating+alert, lily pot); cat tap no-op; 🚨 help.
+- Ch4 Play: 3 toy catches trigger lessons; optional post scratch works with 'scratch' SFX.
+- Ch4 Rest: Yawns at bed; sleep ignores taps; slow pets = 💕 + 'purr' (1 at a time), double tap = mild annoyed (no pet).
+- Ch5: TimeJumps (+15%); 3-layer carrier; interactive vax Room quiz; restless pace+present+roll with lazy 'calling' SFX (ducks music); cone + aftercare; spay Room quiz.
+- Ch6: Intro 'unwell' pose; 3 scenarios (music fades silent; urinary = hesitating+alert, lily pot; cat tap silent no-op); 🚨 help.
 - Ch7: Corner kitten hops on ticks; "I promise" gated until all 10 ticked; graduation walk-in + nudge + 💕 burst + cat.tap() rules; persists on refresh; Restart opens confirm dialog.
-- Guide & Emergency: TopBar fits 360px & 390px ("🚨 Emergency", ≥48px targets); Guide & Emergency open from Ch1–7 & graduation above room without changing progress; Guide search ("litter" matches, "zzzz" no-results), 16 accordions & review footer; Escape closes.
-- Persistence & Console: Refresh resumes current chapter/step (incl. mid-pace & graduation); zero console errors.
+- Guide, Emergency & Audio: TopBar fits 360px & 390px (🔊, 🎵, 📖, "🚨 Emergency", ⟲, ≥48px targets); music starts after first tap & fades silent on Emergency modal; Guide search ("litter" matches, "zzzz" no-results), 16 accordions & review footer; Escape closes.
+- Persistence & Console: Refresh resumes current chapter/step & sound/music toggles; corrupted save resets cleanly; muted game fully playable; zero console errors.

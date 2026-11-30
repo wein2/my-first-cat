@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Modal } from './ui/Modal.jsx';
 import { Card } from './ui/Card.jsx';
-import { GUIDE, UI } from '../config/content.js';
+import { GUIDE, UI, CREDITS } from '../config/content.js';
 import { CONTENT_REVIEW_NOTICE } from '../config/medical.js';
 
 export function GuideModal({ isOpen, onClose }) {
@@ -125,8 +125,13 @@ export function GuideModal({ isOpen, onClose }) {
           </div>
         )}
 
-        {/* Medical Review Footer */}
-        <footer className="pt-2 border-t border-cocoa/10">
+        {/* Medical Review & Optional Music Credits Footer */}
+        <footer className="pt-2 border-t border-cocoa/10 space-y-1">
+          {typeof CREDITS?.music === 'string' && CREDITS.music.trim() !== '' && (
+            <p className="text-[11px] text-cocoa/65 text-center leading-relaxed">
+              {CREDITS.music.trim()}
+            </p>
+          )}
           <p className="text-[11px] text-cocoa/65 text-center italic leading-relaxed">
             {CONTENT_REVIEW_NOTICE}
           </p>

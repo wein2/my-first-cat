@@ -14,6 +14,8 @@ export function TopBar({ onRequestReset, onRequestEmergency, onRequestGuide }) {
   const [showResetConfirm, setShowResetConfirm] = useState(false);
 
   const completedCount = state.completedChapters?.length || 0;
+  const soundOn = state.soundOn !== false;
+  const musicOn = state.musicOn !== false;
 
   const handleResetConfirm = () => {
     resetGame();
@@ -27,30 +29,51 @@ export function TopBar({ onRequestReset, onRequestEmergency, onRequestGuide }) {
   return (
     <>
       <header className="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-cocoa/10 px-1.5 py-2">
-        <div className="flex items-center justify-between gap-1.5">
+        <div className="flex items-center justify-between gap-1">
           {/* Progress Section */}
-          <div className="flex-1 min-w-[52px] max-w-[105px]">
+          <div className="flex-1 min-w-[36px] max-w-[100px]">
             <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-bold text-cocoa/80 mb-0.5 leading-none">
-              <span>{UI.progressLabel}</span>
+              <span className="hidden min-[390px]:inline">{UI.progressLabel}</span>
               <span>{completedCount}/7</span>
             </div>
             <ProgressBar current={completedCount} total={7} />
           </div>
 
-          {/* Action Buttons */}
-          <div className="flex items-center gap-0.5 shrink-0">
-            {/* Sound Toggle */}
+          {/* Action Buttons (5 buttons, each >= 48x48px, single line at 360px & 390px) */}
+          <div className="flex items-center gap-0 shrink-0">
+            {/* Sound Effects Toggle */}
             <button
               type="button"
               onClick={() => dispatch({ type: actions.TOGGLE_SOUND })}
-              aria-label={state.soundOn ? UI.soundOn : UI.soundOff}
-              title={state.soundOn ? UI.soundOn : UI.soundOff}
+              aria-label={soundOn ? UI.soundOn : UI.soundOff}
+              aria-pressed={soundOn}
+              title={soundOn ? UI.soundOn : UI.soundOff}
               className="inline-flex items-center justify-center shrink-0 min-w-[48px] min-h-[48px] rounded-xl text-base hover:bg-cocoa/10 active:scale-95 motion-reduce:transform-none transition-transform text-cocoa"
             >
-              {state.soundOn ? '🔊' : '🔇'}
+              {soundOn ? '🔊' : '🔇'}
             </button>
 
-            {/* Guide Button (📖 icon with aria-label on narrow mobile; label shown from 420px+) */}
+            {/* Background Music Toggle (🎵) */}
+            <button
+              type="button"
+              onClick={() => dispatch({ type: actions.TOGGLE_MUSIC })}
+              aria-label={musicOn ? UI.musicOn : UI.musicOff}
+              aria-pressed={musicOn}
+              title={musicOn ? UI.musicOn : UI.musicOff}
+              className={`relative inline-flex items-center justify-center shrink-0 min-w-[48px] min-h-[48px] rounded-xl text-base hover:bg-cocoa/10 active:scale-95 motion-reduce:transform-none transition-transform text-cocoa ${
+                musicOn ? '' : 'opacity-50'
+              }`}
+            >
+              <span aria-hidden="true">🎵</span>
+              {!musicOn && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute w-5 h-0.5 bg-cocoa rotate-[-40deg] rounded-full"
+                />
+              )}
+            </button>
+
+            {/* Guide Button (📖 icon with aria-label on mobile; text shown from 440px+) */}
             <button
               type="button"
               onClick={openGuideDialog}
@@ -58,7 +81,7 @@ export function TopBar({ onRequestReset, onRequestEmergency, onRequestGuide }) {
               title={UI.guide}
               className="inline-flex items-center justify-center shrink-0 whitespace-nowrap min-w-[48px] min-h-[48px] px-1.5 rounded-xl text-xs font-bold text-cocoa hover:bg-cocoa/10 active:scale-95 motion-reduce:transform-none transition-transform"
             >
-              📖<span className="hidden min-[420px]:inline ml-1">{UI.guideShort}</span>
+              📖<span className="hidden min-[440px]:inline ml-1">{UI.guideShort}</span>
             </button>
 
             {/* Emergency Button (Pink, always visible, reads "🚨 Emergency") */}
@@ -72,7 +95,7 @@ export function TopBar({ onRequestReset, onRequestEmergency, onRequestGuide }) {
               🚨 <span className="ml-0.5">{UI.emergencyShort}</span>
             </button>
 
-            {/* Reset Button */}
+            {/* Reset Button (⟲ icon with aria-label) */}
             <button
               type="button"
               onClick={openResetDialog}
@@ -86,7 +109,6 @@ export function TopBar({ onRequestReset, onRequestEmergency, onRequestGuide }) {
         </div>
       </header>
 
-      {/* Fallback Modals when not lifted to parent shell */}
       {!onRequestEmergency && (
         <EmergencyModal
           isOpen={showEmergency}
@@ -112,18 +134,10 @@ export function TopBar({ onRequestReset, onRequestEmergency, onRequestGuide }) {
               {UI.resetConfirm}
             </p>
             <div className="flex flex-col sm:flex-row gap-2 pt-2">
-              <Button
-                variant="emergency"
-                onClick={handleResetConfirm}
-                className="w-full sm:flex-1"
-              >
+              <Button variant="emergency" onClick={handleResetConfirm} className="w-full sm:flex-1">
                 {UI.resetYes}
               </Button>
-              <Button
-                variant="secondary"
-                onClick={() => setShowResetConfirm(false)}
-                className="w-full sm:flex-1"
-              >
+              <Button variant="secondary" onClick={() => setShowResetConfirm(false)} className="w-full sm:flex-1">
                 {UI.resetNo}
               </Button>
             </div>

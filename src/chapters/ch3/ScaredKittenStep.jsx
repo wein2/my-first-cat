@@ -6,6 +6,7 @@ import { ChoiceQuiz } from '../../components/ui/ChoiceQuiz.jsx';
 import { Button } from '../../components/ui/Button.jsx';
 import { Card } from '../../components/ui/Card.jsx';
 import { FeedbackToast } from '../../components/ui/FeedbackToast.jsx';
+import { play } from '../../audio/sfx.js';
 
 export default function ScaredKittenStep({ onComplete }) {
   const { state, dispatch, actions } = useGame();
@@ -54,6 +55,7 @@ export default function ScaredKittenStep({ onComplete }) {
           .walkTo('home')
           .then(() => {
             // Arrived at home: idle, hearts, settled
+            play('success');
             catRef.current?.perform('happy', { ms: 1200, bubble: 'hearts' });
             dispatch({ type: actions.SET_SETTLED, payload: true });
           })
