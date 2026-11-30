@@ -202,14 +202,19 @@ Room is a fixed-aspect box (e.g. aspect-[3/4]) so % positions are stable on all 
 ## 7. Audio (`audio/sfx.js`, `audio/synth.js`, `audio/music.js`)
 - `initAudio()` called on first user tap (creates/resumes shared `AudioContext`). Before that, audio no-ops.
 - `play(name)` where name ∈ `meow, meowHungry, calling, purr, eat, drink, scratch, success, wrong, pop`.
-- Synthesized sounds use OscillatorNode/GainNode/BiquadFilterNode/noise buffers (meow = pitch glide ~500→800→450 Hz
-  with a lowpass; purr = low (~25 Hz) amplitude-modulated noise, 1.2 s; success = 2–3 note arpeggio; wrong = soft gentle tone).
-- File-based SFX (`calling`): loads `${import.meta.env.BASE_URL}sounds/cat-calling.mp3` lazily only when the Chapter 5
-  sterilization intro screen opens; plays at volume ~0.4 with short fade-in/out, non-overlapping, stopping immediately on
-  Continue/unmount/mute. If loading or decoding fails, silently falls back to synthesized `meow`.
-- Background music (`audio/music.js`): loads `${import.meta.env.BASE_URL}sounds/music.mp3` lazily after the first user tap
-  and loops gaplessly via Web Audio (`AudioBufferSourceNode` with `loop = true`) at volume ~0.25 (2 s fade-in). Controlled
-  independently via `musicOn` (`TOGGLE_MUSIC`); ducks to ~0.08 while `calling` plays; fades to silence on Chapter 6 scenario
-  screens and while `EmergencyModal` is open; pauses when the browser tab is hidden and resumes when visible; fails silently.
+- Allowed recorded files in `public/sounds/` (always loaded via `${import.meta.env.BASE_URL}sounds/...`, never a leading `/`):
+  `meow-1.mp3`, `meow-2.mp3`, `meow-3.mp3`, `meow-hungry.mp3`, `cat-calling.mp3`, and `music.mp3`.
+- File-based meows (`meow`, `meowHungry`): fetched right after the first user tap, decoded once into reusable `AudioBuffer`s.
+  `meow` picks randomly among `meow-1/2/3.mp3` (never the same file twice in a row) with `playbackRate` in `0.95–1.05`.
+  `meowHungry` plays `meow-hungry.mp3` (or a `meow` buffer at `playbackRate ~0.9` if `meow-hungry.mp3` failed to load).
+  If any meow file fails to load or is not yet decoded, silently falls back to the synthesized `meow` / `meowHungry` in `synth.js` with no lag.
+- File-based calling (`calling`): loads `cat-calling.mp3` lazily only when the Chapter 5 sterilization intro screen opens; plays at
+  volume ~0.4 with short fade-in/out, non-overlapping, stopping immediately on Continue/unmount/mute, with silent fallback to `meow`.
+- Synthesized sounds (`synth.js`): `purr` (low ~25 Hz amplitude-modulated noise, 1.2 s), `eat`, `drink`, `scratch`, `success`
+  (2–3 note arpeggio), `wrong` (soft gentle tone), `pop`, plus synthesized `meow` / `meowHungry` fallbacks.
+- Background music (`audio/music.js`): loads `music.mp3` lazily after the first user tap and loops gaplessly via Web Audio
+  (`AudioBufferSourceNode` with `loop = true`) at volume ~0.25 (2 s fade-in). Controlled independently via `musicOn` (`TOGGLE_MUSIC`);
+  ducks to ~0.08 while `calling` plays; fades to silence on Chapter 6 scenario screens and while `EmergencyModal` is open; pauses when
+  the browser tab is hidden and resumes when visible; fails silently.
 - Per-sound throttle (e.g. meow at most once per 800 ms). Only one purr or calling sound at a time.
 - Respects `soundOn` (SFX) and `musicOn` (music) independently. Everything wrapped in try/catch — audio failures are silent.

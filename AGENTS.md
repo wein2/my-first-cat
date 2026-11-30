@@ -21,9 +21,9 @@ kitten and learn cat care across 7 short chapters (~13 minutes total).
 - `src/config/medical.js` — milestone ages and disclaimers.
 
 ## Assets
-- There are NO image files (do not reference `.webp` or `.png` paths). Exactly two audio files are allowed in `public/sounds/`: `cat-calling.mp3` and `music.mp3` (loaded via `${import.meta.env.BASE_URL}sounds/...` with silent fallback; never a hard-coded leading `/`).
+- There are NO image files (do not reference `.webp` or `.png` paths). Exactly six audio files are allowed in `public/sounds/`: `meow-1.mp3`, `meow-2.mp3`, `meow-3.mp3`, `meow-hungry.mp3`, `cat-calling.mp3`, and `music.mp3` (loaded via `${import.meta.env.BASE_URL}sounds/...` with silent fallback; never a hard-coded leading `/`).
 - Kitten and room objects are inline SVG React components. Item cards may use emoji icons.
-- All other sound effects are synthesized with the Web Audio API (see ARCHITECTURE.md). Game must work muted.
+- All other sound effects (plus meow/calling fallbacks) are synthesized with the Web Audio API (see ARCHITECTURE.md). Game must work muted.
 
 ## Visual style
 - Cozy, pastel, rounded, casual mobile game (not a dashboard or quiz website).
