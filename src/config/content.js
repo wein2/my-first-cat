@@ -469,6 +469,8 @@ export const CH7 = {
     'Completing this game shows you took part in our cat-care learning. It is not official approval to adopt — the shelter will guide you through its adoption process.',
   // TODO(review): Chapter 7 checklist submit button label
   promiseButton: 'I promise',
+  // TODO(review): Event thank-you message on graduation screen
+  eventThanks: 'Thanks for learning with Cat Beach Penang',
 };
 
 // -----------------------------------------------------------------------------

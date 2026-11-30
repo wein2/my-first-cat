@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useGame } from '../../state/GameContext.jsx';
 import { CH7 } from '../../config/content.js';
+import { EVENT } from '../../config/event.js';
+import logoUrl from '../../assets/cat-beach-logo.svg';
 import { useCatController } from '../../cat/useCatController.js';
 import CatActor from '../../cat/CatActor.jsx';
 import Particles from '../../components/ui/Particles.jsx';
@@ -161,6 +163,16 @@ export default function GraduationView({ onOpenGuide, onRequestReset }) {
         </div>
         <h1 className="text-xl sm:text-2xl font-extrabold text-cocoa leading-tight">{CH7.graduationTitle}</h1>
         <p className="text-xs sm:text-sm font-semibold text-cocoa/90 leading-relaxed">{CH7.graduation}</p>
+        {EVENT.showLogo && (
+          <div className="pt-2 border-t border-cocoa/10 flex flex-col items-center space-y-1.5">
+            <img
+              src={logoUrl}
+              alt={EVENT.logoAlt}
+              className="w-[58%] max-w-[200px] h-auto mx-auto block select-none"
+            />
+            <p className="text-xs font-extrabold text-cocoa/85">{CH7.eventThanks}</p>
+          </div>
+        )}
       </Card>
 
       {/* Action Buttons & Shelter Disclaimer */}

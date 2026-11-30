@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useGame } from '../state/GameContext.jsx';
 import { CH1, UI, DEFAULT_CAT_NAME, fill } from '../config/content.js';
+import { EVENT } from '../config/event.js';
+import logoUrl from '../assets/cat-beach-logo.svg';
 import Kitten from '../cat/Kitten.jsx';
 import Particles from '../components/ui/Particles.jsx';
 import { Button } from '../components/ui/Button.jsx';
@@ -115,6 +117,15 @@ export default function Chapter1Meet() {
     <div className="flex-1 flex flex-col justify-between p-4 max-w-md mx-auto w-full select-none">
       {/* Step 0 & 1: Shelter scene */}
       <div className="flex-1 flex flex-col items-center justify-center relative">
+        {/* Event Logo (Step 0 only, above intro card, no border or background) */}
+        {currentStep === 0 && EVENT.showLogo && (
+          <img
+            src={logoUrl}
+            alt={EVENT.logoAlt}
+            className="w-[70%] max-w-[280px] h-auto mx-auto mb-3 block select-none"
+          />
+        )}
+
         {/* Top Info Banner */}
         {currentStep === 0 && (
           <Card className="w-full text-center mb-4 py-3 bg-white/85 border-cocoa/15 shadow-sm animate-fade-in">
