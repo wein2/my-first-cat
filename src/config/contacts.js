@@ -146,6 +146,15 @@ export const CLINICS = [
   },
   // -------------------------------------------------------------- MAINLAND
   {
+    id: 'petwellness', region: 'mainland',
+    name: 'Pet Wellness Veterinary Clinic',
+    address: 'Tingkat Bawah, 7463, Jln Bagan Lalang, Kawasan Perindustrian Mak Mandin, 13400 Butterworth, Pulau Pinang',
+    phones: ['+6012-716 8606'],
+    hours: ['Mon-Sat: 10:00 AM - 1:00 PM, 2:30 PM - 7:00 PM', 'Sun: 10:00 AM - 2:00 PM'],
+    note: null, openLate: false,
+  },
+  
+  {
     id: 'introvet', region: 'mainland',
     name: 'Introvet Animal Clinic',
     address: 'No. 3340, Ground Floor, Jalan Perniagaan 1, Pusat Perniagaan Alma, 14000 Bukit Mertajam',
