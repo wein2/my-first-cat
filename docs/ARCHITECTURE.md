@@ -117,7 +117,8 @@ cat.cancel()                   // cancel movement + all pending timers
 ```
 
 Behaviors (exactly one active): `idle, walking, nudging, happy, meowing, eating, drinking,
-sleeping, playing, scratching, usingLitter, hesitating, hiding, annoyed, yawning, unwell`.
+sleeping, playing, scratching, usingLitter, hesitating, hiding, annoyed, yawning, unwell,
+rolling, presenting`.
 
 Implementation rules:
 - Keep a `runId` counter in a ref. Every walkTo/perform increments it; any timer or
@@ -173,6 +174,12 @@ Implementation rules:
   group arrangement, not just closed eyes.
 - 'unwell' renders a flat prone pose (lying down flat, not curled; lowered ears; droopy
   half-closed eyes; limp tail on the floor; very slow gentle breathing; calm and non-scary).
+- 'rolling' renders a playful rolled-over pose (lying on back/side, cream belly up, all four
+  paws loosely up in the air, curved tail on the floor, happy half-closed eyes, gently rocking
+  side to side with wiggling paws; static belly-up pose under reduced motion).
+- 'presenting' renders a side-profile lordosis pose (front chest and forearms crouched flat on
+  the floor, sloped back rising to elevated hindquarters, alternating hind-paw treading, tail
+  angled behind; static pose under reduced motion).
 - 'hiding' is rendered by HidingBox: box front drawn OVER the kitten's head peeking out.
 
 ## 6. Room config (`config/room.js`, Phase 2)

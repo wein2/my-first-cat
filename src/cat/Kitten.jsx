@@ -6,6 +6,8 @@ import {
   SleepingConeFront,
   UnwellKitten,
 } from './KittenExtras.jsx';
+import { RollingKitten } from './RollingKitten.jsx';
+import { PresentingKitten } from './PresentingKitten.jsx';
 
 /**
  * Kitten - Chibi layered SVG kitten component.
@@ -13,7 +15,8 @@ import {
  * Props:
  * - behavior: 'idle' | 'walking' | 'nudging' | 'happy' | 'meowing' | 'eating' |
  *             'drinking' | 'sleeping' | 'playing' | 'scratching' | 'usingLitter' |
- *             'hesitating' | 'hiding' | 'annoyed' | 'yawning' | 'unwell' (default: 'idle')
+ *             'hesitating' | 'hiding' | 'annoyed' | 'yawning' | 'unwell' | 'rolling' |
+ *             'presenting' (default: 'idle')
  * - size: number in px (default: 160)
  * - mood: optional override for expression ('happy' | 'annoyed' | 'sleepy' | 'curious' etc.)
  * - cone: optional boolean (default: false) — protective E-collar cone
@@ -33,6 +36,8 @@ export default function Kitten({
   const isHiding = behavior === 'hiding';
   const isScratching = behavior === 'scratching';
   const isUnwell = behavior === 'unwell';
+  const isRolling = behavior === 'rolling';
+  const isPresenting = behavior === 'presenting';
 
   // SVG palette tokens from project theme
   const GINGER = '#E9AE72';
@@ -80,6 +85,27 @@ export default function Kitten({
           PINK={PINK}
           COCOA={COCOA}
           TABBY={TABBY}
+          cone={cone}
+        />
+      ) : isRolling ? (
+        <RollingKitten
+          GINGER={GINGER}
+          GINGER_DARK={GINGER_DARK}
+          CREAM={CREAM}
+          PINK={PINK}
+          COCOA={COCOA}
+          TABBY={TABBY}
+          cone={cone}
+        />
+      ) : isPresenting ? (
+        <PresentingKitten
+          GINGER={GINGER}
+          GINGER_DARK={GINGER_DARK}
+          CREAM={CREAM}
+          PINK={PINK}
+          COCOA={COCOA}
+          TABBY={TABBY}
+          MOUTH_INTERIOR={MOUTH_INTERIOR}
           cone={cone}
         />
       ) : isHiding ? (

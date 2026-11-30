@@ -52,6 +52,43 @@
   transform-origin: 50% 92%;
 }
 
+.kitten-anim-rolling-body {
+  transform-box: fill-box;
+  transform-origin: 50% 74%;
+}
+
+.kitten-anim-rolling-paws-a,
+.kitten-anim-rolling-paws-b {
+  transform-box: fill-box;
+  transform-origin: 50% 85%;
+}
+
+.kitten-anim-rolling-tail {
+  transform-box: fill-box;
+  transform-origin: 10% 75%;
+}
+
+.kitten-anim-present-body {
+  transform-box: fill-box;
+  transform-origin: 80% 85%;
+}
+
+.kitten-anim-present-hind-near,
+.kitten-anim-present-hind-far {
+  transform-box: fill-box;
+  transform-origin: 35% 15%;
+}
+
+.kitten-anim-present-tail {
+  transform-box: fill-box;
+  transform-origin: 90% 15%;
+}
+
+.kitten-anim-present-head {
+  transform-box: fill-box;
+  transform-origin: 25% 75%;
+}
+
 .kitten-standard-root {
   transform-box: fill-box;
   transform-origin: 50% 90%;
@@ -588,6 +625,130 @@
   animation: kitten-unwell-breathe 5s ease-in-out infinite;
 }
 
+/* 17. rolling: playful side-to-side belly-up rock (±17°) with wiggling paws (1.6s loop) */
+@keyframes kitten-roll-rock {
+  0%, 100% {
+    transform: rotate(-16deg) translateY(0);
+  }
+  50% {
+    transform: rotate(17deg) translateY(-2px);
+  }
+}
+
+@keyframes kitten-roll-paws-a {
+  0%, 100% {
+    transform: rotate(-10deg) translateY(0);
+  }
+  25% {
+    transform: rotate(12deg) translateY(-3px);
+  }
+  50% {
+    transform: rotate(-8deg) translateY(1px);
+  }
+  75% {
+    transform: rotate(10deg) translateY(-3px);
+  }
+}
+
+@keyframes kitten-roll-paws-b {
+  0%, 100% {
+    transform: rotate(11deg) translateY(-2px);
+  }
+  25% {
+    transform: rotate(-11deg) translateY(1px);
+  }
+  50% {
+    transform: rotate(10deg) translateY(-2px);
+  }
+  75% {
+    transform: rotate(-9deg) translateY(1px);
+  }
+}
+
+@keyframes kitten-roll-tail {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+.kitten--rolling .kitten-anim-rolling-body {
+  animation: kitten-roll-rock 1.6s ease-in-out infinite;
+}
+.kitten--rolling .kitten-anim-rolling-paws-a {
+  animation: kitten-roll-paws-a 1.6s ease-in-out infinite;
+}
+.kitten--rolling .kitten-anim-rolling-paws-b {
+  animation: kitten-roll-paws-b 1.6s ease-in-out infinite;
+}
+.kitten--rolling .kitten-anim-rolling-tail {
+  animation: kitten-roll-tail 1.6s ease-in-out infinite;
+}
+
+/* 18. presenting: crouched chest, raised hindquarters with alternating hind-paw treading */
+@keyframes kitten-present-lordosis {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  50% {
+    transform: rotate(2.2deg) translateY(-1.5px);
+  }
+}
+
+@keyframes kitten-present-tread-near {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(-4deg);
+  }
+}
+
+@keyframes kitten-present-tread-far {
+  0%, 100% {
+    transform: translateY(-4.5px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes kitten-present-tail-sway {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes kitten-present-head-call {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-3deg) translateY(-1px);
+  }
+}
+
+.kitten--presenting .kitten-anim-present-body {
+  animation: kitten-present-lordosis 0.9s ease-in-out infinite;
+}
+.kitten--presenting .kitten-anim-present-hind-near {
+  animation: kitten-present-tread-near 0.55s ease-in-out infinite;
+}
+.kitten--presenting .kitten-anim-present-hind-far {
+  animation: kitten-present-tread-far 0.55s ease-in-out infinite;
+}
+.kitten--presenting .kitten-anim-present-tail {
+  animation: kitten-present-tail-sway 1.1s ease-in-out infinite;
+}
+.kitten--presenting .kitten-anim-present-head {
+  animation: kitten-present-head-call 1.1s ease-in-out infinite;
+}
+
 /* ==========================================================================
    Particles & UI Elements
    ========================================================================== */
@@ -719,6 +880,15 @@
   .kitten-scratch-tail,
   .kitten-anim-sleeping-body,
   .kitten-anim-unwell-body,
+  .kitten-anim-rolling-body,
+  .kitten-anim-rolling-paws-a,
+  .kitten-anim-rolling-paws-b,
+  .kitten-anim-rolling-tail,
+  .kitten-anim-present-body,
+  .kitten-anim-present-hind-near,
+  .kitten-anim-present-hind-far,
+  .kitten-anim-present-tail,
+  .kitten-anim-present-head,
   .kitten-anim-hiding-body,
   .kitten-anim-hiding-eyes,
   .kitten-anim-hiding-tail,
@@ -758,6 +928,15 @@
 .reduce-motion .kitten-scratch-tail,
 .reduce-motion .kitten-anim-sleeping-body,
 .reduce-motion .kitten-anim-unwell-body,
+.reduce-motion .kitten-anim-rolling-body,
+.reduce-motion .kitten-anim-rolling-paws-a,
+.reduce-motion .kitten-anim-rolling-paws-b,
+.reduce-motion .kitten-anim-rolling-tail,
+.reduce-motion .kitten-anim-present-body,
+.reduce-motion .kitten-anim-present-hind-near,
+.reduce-motion .kitten-anim-present-hind-far,
+.reduce-motion .kitten-anim-present-tail,
+.reduce-motion .kitten-anim-present-head,
 .reduce-motion .kitten-anim-hiding-body,
 .reduce-motion .kitten-anim-hiding-eyes,
 .reduce-motion .kitten-anim-hiding-tail,

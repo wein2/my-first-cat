@@ -14,8 +14,13 @@ const LOCAL_ROOM_OBJECTS = {
   hidingBox: 'vacant',
 };
 
-// 3 open floor points across the room for restless pacing
-const PACE_POINTS = ['home', 'toy', 'bedFront'];
+// Restless in-heat sequence: walk -> presenting (center rug) -> walk -> meowing -> walk -> rolling (center rug) -> walk -> meowing -> repeat
+const PACE_STEPS = [
+  { point: 'home', action: 'presenting', ms: 1600, pauseNormal: 1650, pauseReduced: 2400 },
+  { point: 'toy', action: 'meowing', ms: 800, pauseNormal: 850, pauseReduced: 1800 },
+  { point: 'home', action: 'rolling', ms: 1600, pauseNormal: 1650, pauseReduced: 2400 },
+  { point: 'bedFront', action: 'meowing', ms: 800, pauseNormal: 850, pauseReduced: 1800 },
+];
 
 function isReducedMotionPreferred() {
   if (typeof window === 'undefined') return false;
@@ -28,8 +33,8 @@ function isReducedMotionPreferred() {
 
 /**
  * SterilizationIntroStep - Non-interactive home Room (local object state) where the
- * maturing kitten paces between 3 open floor points, performing 'meowing' (~800 ms)
- * at each turn. Uses try/finally + runId cancellation with zero stray timers.
+ * maturing kitten paces and rolls: walk -> meowing -> walk -> rolling (~1600 ms on the
+ * open center rug) -> walk -> meowing -> repeat. Uses try/finally + runId cancellation.
  */
 export default function SterilizationIntroStep({ catName, onContinue }) {
   const [catReady, setCatReady] = useState(false);
@@ -68,17 +73,18 @@ export default function SterilizationIntroStep({ catName, onContinue }) {
           const cat = catRef.current;
           if (!cat) break;
 
-          const targetPoint = PACE_POINTS[idx % PACE_POINTS.length];
+          const leg = PACE_STEPS[idx % PACE_STEPS.length];
           idx += 1;
 
-          await cat.walkTo(targetPoint);
+          await cat.walkTo(leg.point);
           if (runIdRef.current !== myRunId) break;
 
-          play('meow');
-          cat.perform('meowing', { ms: 800, next: 'idle' });
+          if (leg.action === 'meowing' || leg.action === 'presenting') {
+            play('meow');
+          }
+          cat.perform(leg.action, { ms: leg.ms, next: 'idle' });
 
-          // Slower loop cadence under reduced motion (instant movement + calm pause)
-          const turnWait = isReducedMotionPreferred() ? 1800 : 850;
+          const turnWait = isReducedMotionPreferred() ? leg.pauseReduced : leg.pauseNormal;
           await waitMs(turnWait);
         }
       } catch (err) {
@@ -121,7 +127,7 @@ export default function SterilizationIntroStep({ catName, onContinue }) {
 
   return (
     <div className="flex-1 flex flex-col justify-between p-3.5 max-w-md mx-auto w-full select-none space-y-3">
-      {/* Non-interactive Home Room with Restless Pacing Kitten */}
+      {/* Non-interactive Home Room with Restless Pacing & Rolling Kitten */}
       <div
         className="relative z-10 w-full max-w-[260px] mx-auto"
         onClickCapture={blockCatTapCapture}

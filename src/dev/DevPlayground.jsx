@@ -24,6 +24,8 @@ const BEHAVIORS = [
   'annoyed',
   'yawning',
   'unwell',
+  'rolling',
+  'presenting',
 ];
 
 export default function DevPlayground() {
