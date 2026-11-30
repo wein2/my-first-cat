@@ -305,7 +305,7 @@ export const CH5 = {
     lessons: [
       'Kittens need core vaccinations to protect them from serious diseases.',
       'Vaccinations can start before three months of age.',
-      'Kittens usually need several doses, a few weeks apart, then boosters.',
+      'Kittens usually need booster doses every 3–4 weeks until about 16–20 weeks old, then another booster later — your vet will set the exact schedule.', // TODO(review)
       'Indoor cats still need preventive healthcare.',
       'Keep your vaccination records safe.',
       'Deworming and cat-safe parasite prevention are important too — never use dog products on cats.',
@@ -335,7 +335,17 @@ export const CH5 = {
       { id: 'quietRoom', text: 'Choose a quiet, warm room', emoji: '🚪' },
       { id: 'softBed', text: 'Low, soft bed (no jumping)', emoji: '🛏️' },
       { id: 'nearby', text: 'Water and litter close by', emoji: '💧' },
+      { id: 'cone', text: 'Put on the protective cone (E-collar)', emoji: '🛡️' }, // TODO(review)
     ],
+    aftercareTitle: 'Recovery checklist', // TODO(review)
+    aftercare: [ // TODO(review)
+      'A protective cone (E-collar) stops licking and chewing at the wound and stitches, which can cause infection or reopen the wound. Keep it on for as long as your vet advises.', // TODO(review)
+      'Keep your cat indoors, warm, calm and quiet. Limit running and jumping while they heal.', // TODO(review)
+      'Check the wound every day. Call your vet if redness or swelling gets worse, or you see discharge, bleeding or an opening.', // TODO(review)
+      'Do not bathe your cat or put anything on the wound unless your vet tells you to.', // TODO(review)
+      'Only give medicine your vet has prescribed — never human medicine.', // TODO(review)
+      'Call your vet if your cat stops eating, keeps vomiting, struggles to pee, or seems very unwell.', // TODO(review)
+    ], // TODO(review)
     resting: '{name} is resting after the procedure. Rest and quiet help recovery.',
     questions: [
       { id: 'q_litter_first', text: 'Does a female cat need to have kittens before being spayed?', answer: false,
@@ -348,6 +358,9 @@ export const CH5 = {
   },
   yes: 'Yes',
   no: 'No',
+  // TODO(review): Chapter 5 UI labels for checklists and lesson paging
+  checklistHint: 'Tap each step in order.',
+  pageCounter: '{n} of {total}',
 };
 
 // -----------------------------------------------------------------------------
@@ -417,6 +430,8 @@ export const CH6 = {
     never: 'Never give human medicine, untested home remedies, or delay urgent care.',
     disclaimer: 'These scenarios are educational simulations, not diagnostic tools. If in doubt, call a vet.',
   },
+  // TODO(review): Chapter 6 button label to open global EmergencyModal
+  openEmergencyHelp: 'Open Emergency help',
 };
 
 // -----------------------------------------------------------------------------
@@ -504,7 +519,8 @@ export const GUIDE = {
       'Spaying/neutering prevents unwanted litters.',
       'A female cat does not need to have a litter first.',
       'Follow your vet\'s preparation and aftercare instructions exactly.',
-      'Keep your cat calm and watch the wound; call your vet with any concerns.' ] },
+      'Keep your cat calm and watch the wound; call your vet with any concerns.',
+      'Use a protective cone (E-collar) as your vet advises to stop licking at the wound.' ] }, // TODO(review)
     { id: 'illness', title: 'Common signs of illness', emoji: '🤒', points: [
       'Changes in appetite, drinking or weight.',
       'Vomiting, diarrhea, or changes in urine or stool.',

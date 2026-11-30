@@ -40,3 +40,4 @@ kitten and learn cat care across 7 short chapters (~13 minutes total).
 - Every timer (setTimeout/setInterval) must be cleared on unmount or when superseded.
 - After each phase: run `npm run build`, fix all errors, then test in the browser at a
   390px-wide viewport and list what you verified and anything left unfinished.
+- After ANY change, run every item in docs/SMOKE_TEST.md in the browser before reporting done, and list the results.

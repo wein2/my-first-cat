@@ -23,6 +23,7 @@ const BEHAVIORS = [
   'hiding',
   'annoyed',
   'yawning',
+  'unwell',
 ];
 
 export default function DevPlayground() {
@@ -460,6 +461,7 @@ function SpriteTab({ reducedMotion }) {
   const [particleType, setParticleType] = useState(paramParticles || null);
   const [particleBurst, setParticleBurst] = useState(paramParticles ? 1 : 0);
   const [size, setSize] = useState(160);
+  const [cone, setCone] = useState(searchParams?.get('cone') === '1');
 
   const triggerParticles = (type) => {
     setParticleType(type);
@@ -498,6 +500,7 @@ function SpriteTab({ reducedMotion }) {
             <Kitten
               behavior={behavior}
               size={size}
+              cone={cone}
               className="cursor-pointer"
               onClick={handleSpriteTap}
             />
@@ -523,12 +526,12 @@ function SpriteTab({ reducedMotion }) {
         </div>
       </div>
 
-      {/* Controls: Facing & Size */}
-      <div className="grid grid-cols-2 gap-2 text-xs">
+      {/* Controls: Facing, Size & Cone */}
+      <div className="grid grid-cols-3 gap-2 text-xs">
         <button
           type="button"
           onClick={() => setFacing((f) => (f === 'right' ? 'left' : 'right'))}
-          className="px-3 py-2 rounded-xl bg-sage/30 hover:bg-sage/40 font-bold border border-cocoa/10 transition flex items-center justify-center gap-1"
+          className="px-2.5 py-2 rounded-xl bg-sage/30 hover:bg-sage/40 font-bold border border-cocoa/10 transition flex items-center justify-center gap-1"
         >
           <span>↔️ Flip:</span>
           <span className="capitalize">{facing}</span>
@@ -537,10 +540,21 @@ function SpriteTab({ reducedMotion }) {
         <button
           type="button"
           onClick={() => setSize((s) => (s === 160 ? 200 : s === 200 ? 120 : 160))}
-          className="px-3 py-2 rounded-xl bg-sky/30 hover:bg-sky/40 font-bold border border-cocoa/10 transition flex items-center justify-center gap-1"
+          className="px-2.5 py-2 rounded-xl bg-sky/30 hover:bg-sky/40 font-bold border border-cocoa/10 transition flex items-center justify-center gap-1"
         >
           <span>🔍 Size:</span>
           <span>{size}px</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setCone((c) => !c)}
+          className={`px-2.5 py-2 rounded-xl font-bold border border-cocoa/10 transition flex items-center justify-center gap-1 ${
+            cone ? 'bg-sky text-cocoa shadow-xs' : 'bg-cocoa/10 hover:bg-cocoa/15 text-cocoa'
+          }`}
+        >
+          <span>🛡️ Cone:</span>
+          <span>{cone ? 'On' : 'Off'}</span>
         </button>
       </div>
 

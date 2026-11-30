@@ -6,11 +6,14 @@ import { Button } from './components/ui/Button.jsx';
 import { Card } from './components/ui/Card.jsx';
 import { Modal } from './components/ui/Modal.jsx';
 import { GuideModal } from './components/GuideModal.jsx';
+import { EmergencyModal } from './components/EmergencyModal.jsx';
 import DevPlayground from './dev/DevPlayground.jsx';
 import Chapter1Meet from './chapters/Chapter1Meet.jsx';
 import Chapter2Shopping from './chapters/Chapter2Shopping.jsx';
 import Chapter3Home from './chapters/Chapter3Home.jsx';
 import Chapter4Day from './chapters/Chapter4Day.jsx';
+import Chapter5Grow from './chapters/Chapter5Grow.jsx';
+import Chapter6Health from './chapters/Chapter6Health.jsx';
 
 export default function App() {
   // Check for ?dev=1 query parameter
@@ -28,6 +31,7 @@ function GameShell() {
   const { state, dispatch, actions, resetGame } = useGame();
   const [showResetConfirm, setShowResetConfirm] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
+  const [showEmergency, setShowEmergency] = useState(false);
 
   const currentChapterId = state.chapter;
   const isFinished = currentChapterId >= 8 || state.completed;
@@ -48,11 +52,14 @@ function GameShell() {
   return (
     <div className="min-h-dvh flex flex-col bg-cream text-cocoa max-w-md mx-auto shadow-md">
       {/* TopBar */}
-      <TopBar onRequestReset={() => setShowResetConfirm(true)} />
+      <TopBar
+        onRequestReset={() => setShowResetConfirm(true)}
+        onRequestEmergency={() => setShowEmergency(true)}
+      />
 
       {/* Main Chapter Content */}
       <main className={`flex-1 flex flex-col transition-opacity duration-300 motion-reduce:transition-none ${
-        isFinished || currentChapterId > 4 ? 'justify-center p-4' : ''
+        isFinished || currentChapterId > 6 ? 'justify-center p-4' : ''
       }`}>
         {!isFinished ? (
           currentChapterId === 1 ? (
@@ -63,6 +70,10 @@ function GameShell() {
             <Chapter3Home />
           ) : currentChapterId === 4 ? (
             <Chapter4Day />
+          ) : currentChapterId === 5 ? (
+            <Chapter5Grow />
+          ) : currentChapterId === 6 ? (
+            <Chapter6Health onOpenEmergency={() => setShowEmergency(true)} />
           ) : (
             <div className="space-y-6 text-center">
               {/* Chapter Card */}
@@ -167,6 +178,12 @@ function GameShell() {
       <GuideModal
         isOpen={showGuide}
         onClose={() => setShowGuide(false)}
+      />
+
+      {/* Global Emergency Modal */}
+      <EmergencyModal
+        isOpen={showEmergency}
+        onClose={() => setShowEmergency(false)}
       />
     </div>
   );

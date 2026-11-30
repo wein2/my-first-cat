@@ -7,7 +7,7 @@ import { Modal } from './ui/Modal.jsx';
 import { EmergencyModal } from './EmergencyModal.jsx';
 import { GuideModal } from './GuideModal.jsx';
 
-export function TopBar({ onRequestReset }) {
+export function TopBar({ onRequestReset, onRequestEmergency }) {
   const { state, dispatch, actions, resetGame } = useGame();
   const [showEmergency, setShowEmergency] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
@@ -21,6 +21,7 @@ export function TopBar({ onRequestReset }) {
   };
 
   const openResetDialog = onRequestReset || (() => setShowResetConfirm(true));
+  const openEmergencyDialog = onRequestEmergency || (() => setShowEmergency(true));
 
   return (
     <>
@@ -62,7 +63,7 @@ export function TopBar({ onRequestReset }) {
             {/* Emergency Button (Pink, always visible) */}
             <button
               type="button"
-              onClick={() => setShowEmergency(true)}
+              onClick={openEmergencyDialog}
               aria-label={UI.emergency}
               title={UI.emergency}
               className="inline-flex items-center justify-center min-w-[48px] min-h-[48px] px-2 rounded-xl text-xs font-bold bg-pink text-cocoa border border-cocoa/20 shadow-xs hover:brightness-105 active:scale-95 transition-transform"
@@ -84,11 +85,13 @@ export function TopBar({ onRequestReset }) {
         </div>
       </header>
 
-      {/* Emergency Modal */}
-      <EmergencyModal
-        isOpen={showEmergency}
-        onClose={() => setShowEmergency(false)}
-      />
+      {/* Fallback Emergency Modal when not lifted to parent shell */}
+      {!onRequestEmergency && (
+        <EmergencyModal
+          isOpen={showEmergency}
+          onClose={() => setShowEmergency(false)}
+        />
+      )}
 
       {/* Guide Modal */}
       <GuideModal

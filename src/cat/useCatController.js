@@ -357,43 +357,35 @@ export function useCatController({
       return 'annoyed';
     }
 
-    // If another tap arrives while pendingGentle is active → cancel that reward (remove hearts/bubble), show the neutral quick reaction.
-    if (pendingGentleRef.current) {
+    // Double-tap (≤ 400 ms after previous tap, or while pendingGentle is active):
+    // Cancel any hearts from the first tap and play a MILD annoyed reaction:
+    // perform('annoyed', { ms: 700 }) — tail flick, ears back, no 'space' bubble,
+    // no stepping away, no tap-ignore period. Returns 'quick'.
+    if (interval <= 400 || pendingGentleRef.current) {
       pendingGentleRef.current = false;
       if (pendingGentleTimerRef.current) {
         clearTimeout(pendingGentleTimerRef.current);
         pendingGentleTimerRef.current = null;
       }
-
-      const thisRunId = ++runIdRef.current;
-      if (timerRef.current) clearTimeout(timerRef.current);
-      if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
+      if (tapTimerRef.current) {
+        clearTimeout(tapTimerRef.current);
+        tapTimerRef.current = null;
+      }
       stop('meow');
       stop('purr');
 
       setState((prev) => ({
         ...prev,
-        behavior: 'nudging',
         bubble: null,
         heartBurst: 0,
         transitionMs: 0,
       }));
-
-      tapTimerRef.current = setTimeout(() => {
-        if (runIdRef.current === thisRunId) {
-          setState((prev) => ({
-            ...prev,
-            behavior: 'idle',
-            bubble: null,
-            transitionMs: 0,
-          }));
-        }
-      }, 300);
+      perform('annoyed', { ms: 700, bubble: null });
 
       return 'quick';
     }
 
-    // interval < 600 ms → quick: no hearts.
+    // 400 ms < interval < 600 ms → quick neutral nudge: no hearts.
     if (interval < 600) {
       const thisRunId = ++runIdRef.current;
       if (timerRef.current) clearTimeout(timerRef.current);
@@ -472,7 +464,7 @@ export function useCatController({
     }, 400);
 
     return 'happy';
-  }, [state.behavior, state.facing, state.x, setBubble]);
+  }, [state.behavior, state.facing, state.x, setBubble, perform]);
 
   /**
    * cancel - Cancels movement, timers, and returns to idle.

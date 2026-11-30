@@ -1,4 +1,11 @@
 import React from 'react';
+import {
+  UprightConeBack,
+  UprightConeFront,
+  SleepingConeBack,
+  SleepingConeFront,
+  UnwellKitten,
+} from './KittenExtras.jsx';
 
 /**
  * Kitten - Chibi layered SVG kitten component.
@@ -6,15 +13,17 @@ import React from 'react';
  * Props:
  * - behavior: 'idle' | 'walking' | 'nudging' | 'happy' | 'meowing' | 'eating' |
  *             'drinking' | 'sleeping' | 'playing' | 'scratching' | 'usingLitter' |
- *             'hesitating' | 'hiding' | 'annoyed' | 'yawning' (default: 'idle')
+ *             'hesitating' | 'hiding' | 'annoyed' | 'yawning' | 'unwell' (default: 'idle')
  * - size: number in px (default: 160)
  * - mood: optional override for expression ('happy' | 'annoyed' | 'sleepy' | 'curious' etc.)
+ * - cone: optional boolean (default: false) — protective E-collar cone
  * - className: optional additional class names
  */
 export default function Kitten({
   behavior = 'idle',
   size = 160,
   mood,
+  cone = false,
   className = '',
   onClick,
   onKittenClick,
@@ -23,6 +32,7 @@ export default function Kitten({
   const isSleeping = behavior === 'sleeping';
   const isHiding = behavior === 'hiding';
   const isScratching = behavior === 'scratching';
+  const isUnwell = behavior === 'unwell';
 
   // SVG palette tokens from project theme
   const GINGER = '#E9AE72';
@@ -61,6 +71,16 @@ export default function Kitten({
           PINK={PINK}
           COCOA={COCOA}
           TABBY={TABBY}
+          cone={cone}
+        />
+      ) : isUnwell ? (
+        <UnwellKitten
+          GINGER={GINGER}
+          CREAM={CREAM}
+          PINK={PINK}
+          COCOA={COCOA}
+          TABBY={TABBY}
+          cone={cone}
         />
       ) : isHiding ? (
         <CurledHidingKitten
@@ -84,6 +104,7 @@ export default function Kitten({
         <StandardKitten
           behavior={behavior}
           effectiveMood={effectiveMood}
+          cone={cone}
           GINGER={GINGER}
           GINGER_DARK={GINGER_DARK}
           CREAM={CREAM}
@@ -103,6 +124,7 @@ export default function Kitten({
 function StandardKitten({
   behavior,
   effectiveMood,
+  cone = false,
   GINGER,
   GINGER_DARK,
   CREAM,
@@ -234,6 +256,8 @@ function StandardKitten({
       {/* 4. HEAD & FACIAL FEATURES */}
       <g id="kitten-group-head">
         <g className="kitten-anim-head">
+          {cone && <UprightConeBack headCY={headCY} COCOA={COCOA} CREAM={CREAM} />}
+
           {/* EARS */}
           <g id="kitten-subgroup-ears">
             {isEatingOrDrinking ? (
@@ -524,6 +548,8 @@ function StandardKitten({
               />
             )}
           </g>
+
+          {cone && <UprightConeFront headCY={headCY} COCOA={COCOA} CREAM={CREAM} />}
         </g>
       </g>
 
@@ -588,6 +614,7 @@ function CurledSleepingKitten({
   PINK,
   COCOA,
   TABBY,
+  cone = false,
 }) {
   return (
     <g className="kitten-sleeping-root">
@@ -681,6 +708,8 @@ function CurledSleepingKitten({
         />
         <line x1="94" y1="156" x2="94" y2="161" stroke={COCOA} strokeWidth="1.5" strokeLinecap="round" />
 
+        {cone && <SleepingConeBack COCOA={COCOA} />}
+
         {/* NESTLED HEAD */}
         <g id="kitten-sleeping-head">
           {/* Soft relaxed left ear resting gently */}
@@ -765,6 +794,8 @@ function CurledSleepingKitten({
             strokeLinecap="round"
           />
         </g>
+
+        {cone && <SleepingConeFront COCOA={COCOA} CREAM={CREAM} />}
       </g>
     </g>
   );

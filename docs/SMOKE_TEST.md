@@ -1,0 +1,12 @@
+# Smoke Test Checklist
+- Ch1: Tap directly on kitten → naming card; adopt advances to Ch2.
+- Ch2: Wrong basket shows missing/distractor explanations; right basket passes.
+- Ch3: Place items, spot 4 dangers; right quiz makes 1 kitten emerge (no duplicate).
+- Ch4 Feed/Water: Bowl-center tap opens sheet; kitten eats/drinks automatically.
+- Ch4 Litter: Scoop + steps keep litter tray clean; kitten uses tray happily.
+- Ch4 Play: 3 toy catches trigger lessons; optional post scratch works.
+- Ch4 Rest: Yawns at bed; sleep ignores taps; slow pets = 💕, double tap = mild annoyed (no pet).
+- Ch5: TimeJumps (+15%); 3-layer carrier; 4 recovery steps + cone + aftercare card; Room quizzes.
+- Ch6: Intro 'unwell' pose; 3 scenarios (urinary = hesitating+alert, lily pot); cat tap no-op; 🚨 help.
+- Modals/Guide/Emergency: Render above room on Ch1–6 & finish screen; Escape closes.
+- Persistence & Console: Refresh resumes current chapter/step; zero console errors.

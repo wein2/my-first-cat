@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useGame } from '../../state/GameContext.jsx';
 import { play } from '../../audio/sfx.js';
 import { fill } from '../../config/content.js';
+import { recordQuizAttempt } from './quizHelper.js';
 
 /**
  * ChoiceQuiz - Reusable multiple choice quiz component for Chapters 3, 4, 5, 6.
@@ -42,15 +43,7 @@ export function ChoiceQuiz({
     if (disabled || isSolved) return;
 
     // Record first attempt if quizId provided
-    if (quizId) {
-      dispatch({
-        type: actions.RECORD_QUIZ,
-        payload: {
-          questionId: quizId,
-          correct: choice.correct,
-        },
-      });
-    }
+    recordQuizAttempt(dispatch, actions, quizId, choice.correct);
 
     const choiceFeedback = fill(choice.feedback, catName);
 

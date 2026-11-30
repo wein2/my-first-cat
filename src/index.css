@@ -47,6 +47,11 @@
   transform-origin: 50% 90%;
 }
 
+.kitten-anim-unwell-body {
+  transform-box: fill-box;
+  transform-origin: 50% 92%;
+}
+
 .kitten-standard-root {
   transform-box: fill-box;
   transform-origin: 50% 90%;
@@ -569,6 +574,20 @@
   animation: kitten-yawn-tail 1.3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
 }
 
+/* 16. unwell: very slow gentle breathing on flat prone pose (5s) */
+@keyframes kitten-unwell-breathe {
+  0%, 100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.012, 1.024);
+  }
+}
+
+.kitten--unwell .kitten-anim-unwell-body {
+  animation: kitten-unwell-breathe 5s ease-in-out infinite;
+}
+
 /* ==========================================================================
    Particles & UI Elements
    ========================================================================== */
@@ -609,6 +628,70 @@
   animation: bubble-gentle-bob 2.5s ease-in-out infinite;
 }
 
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.25s ease-out forwards;
+}
+
+@keyframes calendar-page-flip {
+  0% {
+    transform: perspective(500px) rotateX(0deg);
+    opacity: 1;
+  }
+  45% {
+    transform: perspective(500px) rotateX(-85deg);
+    opacity: 0.25;
+  }
+  55% {
+    transform: perspective(500px) rotateX(75deg);
+    opacity: 0.25;
+  }
+  100% {
+    transform: perspective(500px) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+.calendar-flip-sheet {
+  transform-origin: top center;
+  animation: calendar-page-flip 1.15s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+}
+
+@keyframes tick-pop {
+  0% {
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-tick-pop {
+  animation: tick-pop 0.25s ease-out forwards;
+}
+
+/* Chapter 5 grown kitten scale inside Room (+15% after vax, +15% again after sterilization) */
+.room-cat-vax [data-testid="cat-actor"] {
+  width: 27.6% !important;
+}
+
+.room-cat-steril [data-testid="cat-actor"] {
+  width: 31.7% !important;
+}
+
 /* ==========================================================================
    Reduced Motion Support
    Requirement: Disable kitten keyframes while keeping the poses intact.
@@ -635,6 +718,7 @@
   .kitten-scratch-arm-right,
   .kitten-scratch-tail,
   .kitten-anim-sleeping-body,
+  .kitten-anim-unwell-body,
   .kitten-anim-hiding-body,
   .kitten-anim-hiding-eyes,
   .kitten-anim-hiding-tail,
@@ -646,7 +730,10 @@
   .water-ripple-2,
   .toy-moving-active,
   .toy-feathers-flutter,
-  .box-peeking-cat {
+  .box-peeking-cat,
+  .animate-fade-in,
+  .calendar-flip-sheet,
+  .animate-tick-pop {
     animation: none !important;
   }
 
@@ -670,6 +757,7 @@
 .reduce-motion .kitten-scratch-arm-right,
 .reduce-motion .kitten-scratch-tail,
 .reduce-motion .kitten-anim-sleeping-body,
+.reduce-motion .kitten-anim-unwell-body,
 .reduce-motion .kitten-anim-hiding-body,
 .reduce-motion .kitten-anim-hiding-eyes,
 .reduce-motion .kitten-anim-hiding-tail,
@@ -681,7 +769,10 @@
 .reduce-motion .water-ripple-2,
 .reduce-motion .toy-moving-active,
 .reduce-motion .toy-feathers-flutter,
-.reduce-motion .box-peeking-cat {
+.reduce-motion .box-peeking-cat,
+.reduce-motion .animate-fade-in,
+.reduce-motion .calendar-flip-sheet,
+.reduce-motion .animate-tick-pop {
   animation: none !important;
 }
 

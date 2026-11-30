@@ -43,6 +43,7 @@ export default function Room({
   activeObjectId = null,
   objectPositions = {},
   dimmed = false,
+  catCone = false,
 }) {
   const objectsRef = useRef(objects);
   objectsRef.current = objects;
@@ -284,7 +285,7 @@ export default function Room({
       })}
 
       {/* 3. CAT ACTOR */}
-      <CatActor cat={cat} onCatTap={onCatTap} />
+      <CatActor cat={cat} onCatTap={onCatTap} cone={catCone} />
 
       {/* 4. OVERLAYS / CHILDREN */}
       {children && (

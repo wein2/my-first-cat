@@ -117,7 +117,7 @@ cat.cancel()                   // cancel movement + all pending timers
 ```
 
 Behaviors (exactly one active): `idle, walking, nudging, happy, meowing, eating, drinking,
-sleeping, playing, scratching, usingLitter, hesitating, hiding, annoyed, yawning`.
+sleeping, playing, scratching, usingLitter, hesitating, hiding, annoyed, yawning, unwell`.
 
 Implementation rules:
 - Keep a `runId` counter in a ref. Every walkTo/perform increments it; any timer or
@@ -138,12 +138,15 @@ Implementation rules:
   - Rapid-tap annoyance: track tap timestamps within last 2 s. If ≥ 4 taps within 2 s →
     immediately remove any heart particles and 'hearts' bubble, perform `annoyed` (1200 ms,
     bubble 'space'), step ~8% away, ignore taps for 1.5 s, return `'annoyed'`.
-  - Quick tap: a tap coming < 600 ms after the previous tap (and under the annoyance threshold)
-    gets a small neutral reaction (brief nudge, no hearts, no bubble, no meow) and returns `'quick'`.
-  - Double-tap / rapid tap cancellation: if a second tap arrives within 400 ms of a gentle tap,
-    immediately cancel that gentle tap's reward: remove its heart particles and 'hearts' bubble,
-    stop meow and purr sounds, show the neutral quick-tap reaction instead, and return `'quick'`.
-    In Chapter 4 petting, a gentle tap cancelled this way does not count as a pet.
+  - Double-tap (mild annoyance): a tap arriving ≤ 400 ms after the previous tap (or while a
+    gentle tap's 400 ms confirmation window is active) immediately cancels any hearts,
+    'hearts' bubble, meow, and purr from the first tap and plays a mild annoyed reaction:
+    `perform('annoyed', { ms: 700 })` — tail flick, ears back, no `'space'` bubble, no stepping
+    away, and no tap-ignore period, returning `'quick'`. In Chapter 4 petting, double taps
+    never count as pets.
+  - Quick tap: a tap coming > 400 ms and < 600 ms after the previous tap (and under the full
+    annoyance threshold) gets a small neutral reaction (brief nudge, no hearts, no bubble,
+    no meow) and returns `'quick'`.
   - Gentle tap: a tap coming ≥ 600 ms after the previous tap → perform `nudging` (500 ms)
     then `happy` (900 ms) with bubble 'hearts', heart particles, and meow sound, return `'happy'`.
     Gentle taps not followed by another tap within 400 ms keep their hearts as normal with no added delay.
@@ -157,16 +160,19 @@ Implementation rules:
 - Single `<svg viewBox="0 0 200 200">` with groups: `tail, body, back-legs, front-paws,
   head, ears, eyes, mouth, whiskers, cheeks`. Ginger body (#E9AE72), cream belly/muzzle
   (#F7F1E5), pink nose/inner ears (#DDA5AF), cocoa outlines (#51453D, 3px, round joins).
-- Props: `behavior`, `size`, `mood` (optional override). Expression is derived from behavior:
-  - eyes: open (default) / closed arcs (happy, sleeping, eating) / narrowed (annoyed) / wide (hiding) / squeezed shut tight arcs (yawning)
-  - mouth: small "w" (default) / open (meowing) / flat (annoyed, hesitating) / tall open oval with pink inside & tiny tongue (yawning)
-  - head & ears: tilted slightly up/back, ears slightly back (yawning)
+- Props: `behavior`, `size`, `mood` (optional override), `cone` (optional boolean, default
+  `false` — soft pale-blue protective E-collar with face visible). Expression is derived from behavior:
+  - eyes: open (default) / closed arcs (happy, sleeping, eating) / narrowed (annoyed) / wide (hiding) / squeezed shut tight arcs (yawning) / droopy half-closed (unwell)
+  - mouth: small "w" (default) / open (meowing) / flat (annoyed, hesitating) / tall open oval with pink inside & tiny tongue (yawning) / subtle sad downturn (unwell)
+  - head & ears: tilted slightly up/back, ears slightly back (yawning) / lowered (unwell)
 - Pose via CSS class on the root: `kitten--{behavior}`. Keyframes live in index.css.
 - Positioning container (CatActor) and the animated sprite (Kitten) are SEPARATE elements so
   movement transitions and pose animations run at the same time. Facing flip = `scaleX(-1)`
   on an intermediate wrapper, never on the positioning container.
 - 'sleeping' renders a curled pose (body ellipse, head tucked, tail wrapped) — a different
   group arrangement, not just closed eyes.
+- 'unwell' renders a flat prone pose (lying down flat, not curled; lowered ears; droopy
+  half-closed eyes; limp tail on the floor; very slow gentle breathing; calm and non-scary).
 - 'hiding' is rendered by HidingBox: box front drawn OVER the kitten's head peeking out.
 
 ## 6. Room config (`config/room.js`, Phase 2)

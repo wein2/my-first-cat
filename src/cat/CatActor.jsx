@@ -23,6 +23,7 @@ import Particles from '../components/ui/Particles.jsx';
 export default function CatActor({
   cat,
   onCatTap,
+  cone = false,
   className = '',
 }) {
   const { state, tap } = cat;
@@ -111,6 +112,7 @@ export default function CatActor({
       >
         <Kitten
           behavior={state.behavior}
+          cone={cone}
           size="100%"
           className="w-full h-full cat-actor-kitten pointer-events-none [&>g]:pointer-events-auto cursor-pointer"
           onClick={handleTap}
