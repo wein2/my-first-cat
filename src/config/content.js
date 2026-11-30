@@ -323,6 +323,7 @@ export const CH5 = {
   sterilization: {
     timeJump: '{name} is growing up!',
     intro: 'Time to talk about spaying (female cats) and neutering (male cats).',
+    restless: 'As cats mature, they may become restless — pacing, rolling and calling loudly. These can be signs they are becoming able to breed.', // TODO(review)
     lessons: [
       'Prevents accidental pregnancy — cats can get pregnant surprisingly young.',
       'Helps reduce the number of unwanted kittens needing homes.',

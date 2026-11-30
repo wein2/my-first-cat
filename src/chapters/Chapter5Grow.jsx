@@ -12,6 +12,7 @@ import RecoveryScene from './ch5/RecoveryScene.jsx';
 import PrepChecklistStep from './ch5/PrepChecklistStep.jsx';
 import QuizRoomStep from './ch5/QuizRoomStep.jsx';
 import RestingAftercareStep from './ch5/RestingAftercareStep.jsx';
+import SterilizationIntroStep from './ch5/SterilizationIntroStep.jsx';
 
 // Consistent +15% growth progression across Chapter 5
 const SIZE_BASE = 120;
@@ -97,13 +98,16 @@ export default function Chapter5Grow() {
         beforeSize={SIZE_AFTER_VAX}
         afterSize={SIZE_AFTER_STERIL}
         message={fill(CH5.sterilization.timeJump, catName)}
-        subtext={CH5.sterilization.intro}
         onContinue={() => goToStep(9)}
       />
     );
   }
 
   if (step === 9) {
+    return <SterilizationIntroStep catName={catName} onContinue={() => goToStep(10)} />;
+  }
+
+  if (step === 10) {
     return (
       <div className="flex-1 flex flex-col justify-between p-4 max-w-md mx-auto w-full select-none space-y-3">
         <div className="flex justify-center pt-1">
@@ -119,7 +123,7 @@ export default function Chapter5Grow() {
               </li>
             ))}
           </ul>
-          <Button variant="primary" onClick={() => goToStep(10)} className="w-full py-3 text-sm sm:text-base font-bold shadow-md">
+          <Button variant="primary" onClick={() => goToStep(11)} className="w-full py-3 text-sm sm:text-base font-bold shadow-md">
             {UI.continue}
           </Button>
         </Card>
@@ -127,17 +131,17 @@ export default function Chapter5Grow() {
     );
   }
 
-  if (step >= 10 && step <= 14) {
+  if (step >= 11 && step <= 15) {
     return (
       <PrepChecklistStep
         key="prep-recovery"
         prompt={CH5.sterilization.recoveryPrompt}
         steps={CH5.sterilization.recoverySteps}
-        completedCount={step - 10}
-        onStepAdvance={(nextCount) => goToStep(10 + nextCount)}
+        completedCount={step - 11}
+        onStepAdvance={(nextCount) => goToStep(11 + nextCount)}
         catName={catName}
         requireContinue
-        onComplete={() => goToStep(15)}
+        onComplete={() => goToStep(16)}
         renderVisual={(count) => (
           <RecoveryScene
             hasQuietRoom={count >= 1}
@@ -152,20 +156,20 @@ export default function Chapter5Grow() {
     );
   }
 
-  if (step === 15) {
+  if (step === 16) {
     return (
       <RestingAftercareStep
         kittenSize={SIZE_AFTER_STERIL}
         catName={catName}
-        onContinue={() => goToStep(16)}
+        onContinue={() => goToStep(17)}
       />
     );
   }
 
-  if (step === 16 || step === 17) {
+  if (step === 17 || step === 18) {
     return (
       <QuizRoomStep
-        question={CH5.sterilization.questions[step - 16]}
+        question={CH5.sterilization.questions[step - 17]}
         catName={catName}
         mode="sterilization"
         onContinue={() => goToStep(step + 1)}

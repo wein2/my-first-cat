@@ -776,6 +776,10 @@
   animation: none !important;
 }
 
+.reduce-motion [data-testid="cat-actor"] {
+  transition-duration: 0.01ms !important;
+}
+
 .reduce-motion .kitten--yawning .kitten-anim-head {
   transform: translateY(-4px) rotate(-4deg);
 }

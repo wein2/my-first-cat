@@ -6,7 +6,7 @@
 - Ch4 Litter: Scoop + steps keep litter tray clean; kitten uses tray happily.
 - Ch4 Play: 3 toy catches trigger lessons; optional post scratch works.
 - Ch4 Rest: Yawns at bed; sleep ignores taps; slow pets = 💕, double tap = mild annoyed (no pet).
-- Ch5: TimeJumps (+15%); 3-layer carrier; 4 recovery steps + cone + aftercare card; Room quizzes.
+- Ch5: TimeJumps (+15%); 3-layer carrier; interactive vax Room quiz (local state); restless pacing; cone + aftercare; non-interactive spay Room quiz.
 - Ch6: Intro 'unwell' pose; 3 scenarios (urinary = hesitating+alert, lily pot); cat tap no-op; 🚨 help.
 - Modals/Guide/Emergency: Render above room on Ch1–6 & finish screen; Escape closes.
-- Persistence & Console: Refresh resumes current chapter/step; zero console errors.
+- Persistence & Console: Refresh resumes current chapter/step (incl. mid-pace); zero console errors.
