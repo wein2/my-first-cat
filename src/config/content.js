@@ -569,6 +569,15 @@ export const EMERGENCY = {
   contactsTitle: 'Contacts',
   notConfigured: 'Contact details have not been set up yet. Call your regular vet or nearest 24-hour emergency vet.',
   // The modal also renders CH6.emergencyCard items, advice and the "never" line.
+  // TODO(review): Penang vet clinic directory labels and notices
+  clinicsTitle: 'Vet clinics in Penang',
+  callAhead: 'Opening hours can change — always call before you go. None of these clinics is confirmed as open 24 hours.',
+  lastChecked: 'Details last confirmed: {date}',
+  notChecked: 'Clinic details have not been confirmed yet.',
+  openLate: 'Open late',
+  call: 'Call',
+  directions: 'Directions',
+  showLateOnly: 'Show clinics open late',
 };
 
 export const CREDITS = {

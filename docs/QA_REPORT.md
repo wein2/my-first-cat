@@ -91,9 +91,9 @@ Per the Phase 9 Polish Rule (never alter gameplay timing, interactive element la
 
 Before public shelter deployment, the shelter's veterinary and adoption teams must review **all** medical/educational text (`CONTENT_REVIEW_NOTICE`) and sign off on or fill in the items below.
 
-### A. Shelter Contacts & Music Attribution (`null` placeholders to configure)
-- **[src/config/contacts.js](file:///c:/Users/shann/Documents/gravity%20cat/src/config/contacts.js) (`L7–L21`)**: `CONTACTS.shelter` (`name`, `phone`, `email`, `website`, `address`) and `CONTACTS.emergencyVet` (`name`, `phone`, `address`, `hours`) are all currently `null` (rendering `EMERGENCY.notConfigured` until filled in by the shelter).
-- **[src/config/content.js](file:///c:/Users/shann/Documents/gravity%20cat/src/config/content.js) (`L574–L576`)**: `CREDITS.music` is currently `null`. Set to a non-empty attribution string if required by the license for `public/sounds/music.mp3` (automatically displayed in the `GuideModal` footer when non-empty).
+### A. Shelter Contacts, Clinic Verification Date & Music Attribution (`null` placeholders to configure)
+- **[src/config/contacts.js](file:///c:/Users/shann/Documents/gravity%20cat/src/config/contacts.js) (`L8–L25`)**: `CONTACTS.shelter` and `CONTACTS.emergencyVet` are currently `null` (hidden cleanly until configured), and `LAST_CHECKED` is currently `null` (rendering `EMERGENCY.notChecked` above the 17 Penang vet clinics until every clinic's opening hours are re-confirmed by phone).
+- **[src/config/content.js](file:///c:/Users/shann/Documents/gravity%20cat/src/config/content.js) (`L583–L585`)**: `CREDITS.music` is currently `null`. Set to a non-empty attribution string if required by the license for `public/sounds/music.mp3` (automatically displayed in the `GuideModal` footer when non-empty).
 - **[src/config/medical.js](file:///c:/Users/shann/Documents/gravity%20cat/src/config/medical.js) (`L7–L22`)**: Confirm `MEDICAL_MILESTONES` (`About 3 months old` / `About 6 months old`) and `MEDICAL_DISCLAIMER` match the shelter's protocol.
 
 ### B. Every `// TODO(review)` Entry in `src/config/content.js`
@@ -141,3 +141,12 @@ Before public shelter deployment, the shelter's veterinary and adoption teams mu
     - `promiseButton: 'I promise'`
 13. **Line 533 (`GUIDE.sections` — `sterilization` point 5)** — **Veterinary review required** (Reference Guide E-collar bullet):
     - `'Use a protective cone (E-collar) as your vet advises to stop licking at the wound.'`
+14. **Lines 572–580 (`EMERGENCY` Penang vet clinic directory labels & notices)**:
+    - `clinicsTitle: 'Vet clinics in Penang'`
+    - `callAhead: 'Opening hours can change — always call before you go. None of these clinics is confirmed as open 24 hours.'`
+    - `lastChecked: 'Details last confirmed: {date}'`
+    - `notChecked: 'Clinic details have not been confirmed yet.'`
+    - `openLate: 'Open late'`
+    - `call: 'Call'`
+    - `directions: 'Directions'`
+    - `showLateOnly: 'Show clinics open late'`

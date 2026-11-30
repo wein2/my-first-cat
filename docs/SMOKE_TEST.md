@@ -9,5 +9,5 @@
 - Ch5: TimeJumps (+15%); 3-layer carrier; interactive vax Room quiz; restless pace+present+roll with lazy 'calling' SFX (ducks music); cone + aftercare; spay Room quiz.
 - Ch6: Intro 'unwell' pose; 3 scenarios (music fades silent; urinary = hesitating+alert, lily pot; cat tap silent no-op); 🚨 help.
 - Ch7: Corner kitten hops on ticks; "I promise" gated until all 10 ticked; graduation walk-in + nudge + 💕 burst + cat.tap() rules; persists on refresh; Restart opens confirm dialog.
-- Guide, Emergency & Audio: TopBar fits 360px & 390px (🔊, 🎵, 📖, "🚨 Emergency", ⟲, ≥48px targets); music starts after first tap & fades silent on Emergency modal; Guide search ("litter" matches, "zzzz" no-results), 16 accordions & review footer; Escape closes.
+- Guide, Emergency & Audio: TopBar fits 360px & 390px (🔊, 🎵, 📖, "🚨 Emergency", ⟲, ≥48px targets); Emergency modal shows urgent signs first + 17 Penang clinics in 2 groups (6 with "Open late" toggle, tel:/Maps links ≥48px); music starts after first tap & fades silent on Emergency modal; Guide search ("litter" matches, "zzzz" no-results), 16 accordions & review footer; Escape closes.
 - Persistence & Console: Refresh resumes current chapter/step & sound/music toggles; corrupted save resets cleanly; muted game fully playable; zero console errors.
