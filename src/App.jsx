@@ -62,22 +62,19 @@ function GameShell() {
 
   // One-time capture listener to unlock Web Audio & start lazy music on first user gesture
   useEffect(() => {
-    const unlock = (e) => {
+    const events = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
+    let cleaned = false;
+    const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
+      events.forEach((ev) => window.removeEventListener(ev, unlock, true));
+    };
+    function unlock(e) {
       if (e.type === 'keydown' && e.key === 'Tab') return;
-      if (initAudio()) {
-        window.removeEventListener('pointerdown', unlock, true);
-        window.removeEventListener('click', unlock, true);
-        window.removeEventListener('keydown', unlock, true);
-      }
-    };
-    window.addEventListener('pointerdown', unlock, true);
-    window.addEventListener('click', unlock, true);
-    window.addEventListener('keydown', unlock, true);
-    return () => {
-      window.removeEventListener('pointerdown', unlock, true);
-      window.removeEventListener('click', unlock, true);
-      window.removeEventListener('keydown', unlock, true);
-    };
+      if (initAudio(cleanup)) cleanup();
+    }
+    events.forEach((ev) => window.addEventListener(ev, unlock, true));
+    return cleanup;
   }, []);
 
   const handleOpenReset = useCallback(() => setShowResetConfirm(true), []);

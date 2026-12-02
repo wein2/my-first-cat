@@ -12,11 +12,11 @@ export const STORAGE_KEY = 'myFirstCat.save';
  * Merges loaded data over initialState so missing fields get defaults.
  */
 export function loadState() {
-  if (typeof window === 'undefined' || !window.localStorage) {
-    return JSON.parse(JSON.stringify(initialState));
-  }
-
   try {
+    if (typeof window === 'undefined' || !window.localStorage) {
+      return JSON.parse(JSON.stringify(initialState));
+    }
+
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) {
       return JSON.parse(JSON.stringify(initialState));
@@ -33,7 +33,6 @@ export function loadState() {
       parsed.chapter < 1 ||
       parsed.chapter > 8
     ) {
-      console.warn('Invalid or corrupted save state detected. Reverting to initial state.');
       return JSON.parse(JSON.stringify(initialState));
     }
 
@@ -70,8 +69,7 @@ export function loadState() {
       soundOn: typeof parsed.soundOn === 'boolean' ? parsed.soundOn : initialState.soundOn,
       musicOn: typeof parsed.musicOn === 'boolean' ? parsed.musicOn : initialState.musicOn,
     };
-  } catch (err) {
-    console.warn('Failed to parse saved game state. Reverting to initial state.', err);
+  } catch {
     return JSON.parse(JSON.stringify(initialState));
   }
 }
@@ -80,11 +78,11 @@ export function loadState() {
  * Saves state directly to localStorage.
  */
 export function saveState(state) {
-  if (typeof window === 'undefined' || !window.localStorage) return;
   try {
+    if (typeof window === 'undefined' || !window.localStorage) return;
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch (err) {
-    console.error('Failed to save game state to localStorage:', err);
+  } catch {
+    // Storage unavailable (e.g. sandboxed iframe) — run normally without saving
   }
 }
 
@@ -92,10 +90,10 @@ export function saveState(state) {
  * Clears saved game state from localStorage.
  */
 export function clearState() {
-  if (typeof window === 'undefined' || !window.localStorage) return;
   try {
+    if (typeof window === 'undefined' || !window.localStorage) return;
     window.localStorage.removeItem(STORAGE_KEY);
-  } catch (err) {
-    console.error('Failed to clear game state from localStorage:', err);
+  } catch {
+    // Storage unavailable (e.g. sandboxed iframe) — ignore silently
   }
 }

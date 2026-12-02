@@ -10,7 +10,18 @@ export function ensureAudioContext() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return null;
     if (!audioCtx) audioCtx = new AudioCtx();
-    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    if (audioCtx.state !== 'running') {
+      audioCtx.resume().catch(() => {});
+      try {
+        const silent = audioCtx.createBuffer(1, 1, 22050);
+        const src = audioCtx.createBufferSource();
+        src.buffer = silent;
+        src.connect(audioCtx.destination);
+        src.start(0);
+      } catch {
+        // silent
+      }
+    }
     unlocked = true;
     return audioCtx;
   } catch {

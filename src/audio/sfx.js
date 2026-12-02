@@ -44,14 +44,26 @@ export function preloadSound(name) {
   try { if (name === 'calling') loadAudioFile(CALLING_FILE); } catch { /* silent */ }
 }
 
-export function initAudio() {
+export function initAudio(onRunning) {
   try {
     const ctx = ensureAudioContext();
     if (!ctx) return false;
     [...MEOW_FILES, HUNGRY_FILE].forEach(loadAudioFile);
     decodeFileIfReady(CALLING_FILE);
     startMusicIfAllowed();
-    return ctx.state === 'running';
+    if (ctx.state === 'running') {
+      onRunning?.();
+      return true;
+    }
+    ctx.resume?.()
+      .then(() => {
+        if (ctx.state === 'running') {
+          startMusicIfAllowed();
+          onRunning?.();
+        }
+      })
+      .catch(() => {});
+    return false;
   } catch { return false; }
 }
 

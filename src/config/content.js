@@ -39,6 +39,8 @@ export const UI = {
   progressLabel: 'Progress',
   guideShort: 'Guide',
   emergencyShort: 'Emergency',
+  // TODO(review): Embedded iframe full-screen link label
+  openFullScreen: 'Open full screen ↗',
 };
 
 export const CHAPTERS = [

@@ -7,11 +7,31 @@ import { Modal } from './ui/Modal.jsx';
 import { EmergencyModal } from './EmergencyModal.jsx';
 import { GuideModal } from './GuideModal.jsx';
 
+function detectEmbedded() {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.self !== window.top;
+  } catch {
+    return true;
+  }
+}
+
+function getOwnUrl() {
+  if (typeof window === 'undefined') return './';
+  try {
+    return window.location.href;
+  } catch {
+    return import.meta.env.BASE_URL || './';
+  }
+}
+
 export function TopBar({ onRequestReset, onRequestEmergency, onRequestGuide }) {
   const { state, dispatch, actions, resetGame } = useGame();
   const [showEmergency, setShowEmergency] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
   const [showResetConfirm, setShowResetConfirm] = useState(false);
+  const [isEmbedded] = useState(detectEmbedded);
+  const [fullScreenHref] = useState(getOwnUrl);
 
   const completedCount = state.completedChapters?.length || 0;
   const soundOn = state.soundOn !== false;
@@ -108,6 +128,22 @@ export function TopBar({ onRequestReset, onRequestEmergency, onRequestGuide }) {
           </div>
         </div>
       </header>
+
+      {isEmbedded && (
+        <div
+          data-testid="embed-fullscreen-bar"
+          className="bg-cream/95 border-b border-cocoa/10 px-2.5 py-0.5 flex items-center justify-end"
+        >
+          <a
+            href={fullScreenHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center min-h-[32px] px-2.5 py-1 rounded-xl text-xs font-bold text-cocoa/85 hover:text-cocoa hover:bg-cocoa/10 active:scale-95 motion-reduce:transform-none transition"
+          >
+            {UI.openFullScreen}
+          </a>
+        </div>
+      )}
 
       {!onRequestEmergency && (
         <EmergencyModal

@@ -79,21 +79,21 @@ export function EmergencyModal({ isOpen, onClose }) {
                   {CONTACTS.shelter.name && <div className="font-extrabold">{CONTACTS.shelter.name}</div>}
                   {CONTACTS.shelter.phone && (
                     <div>
-                      <a href={telHref(CONTACTS.shelter.phone)} className="text-cocoa font-bold underline">
+                      <a href={telHref(CONTACTS.shelter.phone)} target="_top" className="text-cocoa font-bold underline">
                         📞 {CONTACTS.shelter.phone}
                       </a>
                     </div>
                   )}
                   {CONTACTS.shelter.email && (
                     <div>
-                      <a href={`mailto:${CONTACTS.shelter.email}`} className="text-cocoa font-bold underline">
+                      <a href={`mailto:${CONTACTS.shelter.email}`} target="_top" className="text-cocoa font-bold underline">
                         ✉️ {CONTACTS.shelter.email}
                       </a>
                     </div>
                   )}
                   {CONTACTS.shelter.website && (
                     <div>
-                      <a href={CONTACTS.shelter.website} target="_blank" rel="noreferrer" className="text-cocoa font-bold underline">
+                      <a href={CONTACTS.shelter.website} target="_blank" rel="noopener noreferrer" className="text-cocoa font-bold underline">
                         🌐 {CONTACTS.shelter.website}
                       </a>
                     </div>
@@ -107,7 +107,7 @@ export function EmergencyModal({ isOpen, onClose }) {
                   {CONTACTS.emergencyVet.name && <div className="font-extrabold">{CONTACTS.emergencyVet.name}</div>}
                   {CONTACTS.emergencyVet.phone && (
                     <div>
-                      <a href={telHref(CONTACTS.emergencyVet.phone)} className="text-cocoa font-bold underline">
+                      <a href={telHref(CONTACTS.emergencyVet.phone)} target="_top" className="text-cocoa font-bold underline">
                         📞 {CONTACTS.emergencyVet.phone}
                       </a>
                     </div>

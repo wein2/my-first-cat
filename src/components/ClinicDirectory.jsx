@@ -115,6 +115,7 @@ export function ClinicDirectory() {
                         <a
                           key={phone}
                           href={telHref(phone)}
+                          target="_top"
                           className="w-full min-h-[48px] px-3.5 py-2.5 rounded-2xl bg-sage/30 hover:bg-sage/45 active:scale-[0.99] motion-reduce:transform-none border border-cocoa/15 shadow-xs flex items-center justify-center gap-2 text-xs sm:text-sm font-extrabold text-cocoa transition"
                         >
                           <span aria-hidden="true">📞</span>
@@ -125,7 +126,7 @@ export function ClinicDirectory() {
                       <a
                         href={mapsHref(clinic.name, clinic.address)}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="w-full min-h-[48px] px-3.5 py-2.5 rounded-2xl bg-cream hover:bg-white active:scale-[0.99] motion-reduce:transform-none border-2 border-cocoa/20 flex items-center justify-center gap-2 text-xs sm:text-sm font-bold text-cocoa transition"
                       >
                         <span aria-hidden="true">🗺️</span>

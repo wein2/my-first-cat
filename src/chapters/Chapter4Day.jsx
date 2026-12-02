@@ -77,7 +77,12 @@ export default function Chapter4Day() {
   // Show intro only on first entry into Chapter 4
   const [showIntro, setShowIntro] = useState(() => {
     if (typeof window === 'undefined') return false;
-    const hasSeenIntro = sessionStorage.getItem('myFirstCat.ch4IntroSeen');
+    let hasSeenIntro = false;
+    try {
+      hasSeenIntro = Boolean(window.sessionStorage?.getItem('myFirstCat.ch4IntroSeen'));
+    } catch {
+      hasSeenIntro = false;
+    }
     const anyDailyDone = Object.values(state.daily || {}).some(Boolean);
     return !hasSeenIntro && !anyDailyDone;
   });
@@ -85,7 +90,7 @@ export default function Chapter4Day() {
   const dismissIntro = useCallback(() => {
     setShowIntro(false);
     try {
-      sessionStorage.setItem('myFirstCat.ch4IntroSeen', 'true');
+      window.sessionStorage?.setItem('myFirstCat.ch4IntroSeen', 'true');
     } catch {
       // safe fallback
     }
