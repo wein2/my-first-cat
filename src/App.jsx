@@ -64,14 +64,18 @@ function GameShell() {
   useEffect(() => {
     const unlock = (e) => {
       if (e.type === 'keydown' && e.key === 'Tab') return;
-      initAudio();
-      window.removeEventListener('pointerdown', unlock, true);
-      window.removeEventListener('keydown', unlock, true);
+      if (initAudio()) {
+        window.removeEventListener('pointerdown', unlock, true);
+        window.removeEventListener('click', unlock, true);
+        window.removeEventListener('keydown', unlock, true);
+      }
     };
     window.addEventListener('pointerdown', unlock, true);
+    window.addEventListener('click', unlock, true);
     window.addEventListener('keydown', unlock, true);
     return () => {
       window.removeEventListener('pointerdown', unlock, true);
+      window.removeEventListener('click', unlock, true);
       window.removeEventListener('keydown', unlock, true);
     };
   }, []);

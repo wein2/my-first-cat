@@ -8,7 +8,6 @@ const THROTTLE_MS = {
   meow: 800, meowHungry: 1000, calling: 1500, purr: 600,
   eat: 500, drink: 500, scratch: 500, success: 300, wrong: 280, pop: 70,
 };
-
 const MEOW_FILES = ['meow-1.mp3', 'meow-2.mp3', 'meow-3.mp3'];
 const HUNGRY_FILE = 'meow-hungry.mp3';
 const CALLING_FILE = 'cat-calling.mp3';
@@ -31,12 +30,13 @@ function decodeFileIfReady(file) {
 
 function loadAudioFile(file) {
   if (buffers[file] || failedFiles[file]) return Promise.resolve(buffers[file] || null);
-  if (fetchPromises[file]) return decodeFileIfReady(file) || fetchPromises[file];
+  if (rawBytes[file]) return Promise.resolve(decodeFileIfReady(file));
+  if (fetchPromises[file]) return fetchPromises[file];
   const url = `${import.meta.env.BASE_URL}sounds/${file}`;
   fetchPromises[file] = fetch(url)
     .then((res) => { if (!res.ok) throw new Error('404'); return res.arrayBuffer(); })
     .then((bytes) => { rawBytes[file] = bytes; delete fetchPromises[file]; return decodeFileIfReady(file); })
-    .catch(() => { failedFiles[file] = true; delete fetchPromises[file]; return null; });
+    .catch(() => { delete fetchPromises[file]; return null; });
   return fetchPromises[file];
 }
 
@@ -46,11 +46,13 @@ export function preloadSound(name) {
 
 export function initAudio() {
   try {
-    if (!ensureAudioContext()) return;
+    const ctx = ensureAudioContext();
+    if (!ctx) return false;
     [...MEOW_FILES, HUNGRY_FILE].forEach(loadAudioFile);
     decodeFileIfReady(CALLING_FILE);
     startMusicIfAllowed();
-  } catch { /* silent */ }
+    return ctx.state === 'running';
+  } catch { return false; }
 }
 
 export function setSoundEnabled(enabled) { soundOn = Boolean(enabled); if (!soundOn) stopAll(); }
@@ -73,7 +75,6 @@ function playSampleBuffer(ctx, name, buffer, { peak = 0.34, rate = 1, fadeIn = 0
   const gain = ctx.createGain();
   src.buffer = buffer;
   src.playbackRate.setValueAtTime(rate, now);
-
   gain.gain.setValueAtTime(0.0001, now);
   gain.gain.linearRampToValueAtTime(peak, now + fi);
   if (effDur > fi + fo) gain.gain.setValueAtTime(peak, now + effDur - fo);
@@ -107,8 +108,8 @@ function playSampleBuffer(ctx, name, buffer, { peak = 0.34, rate = 1, fadeIn = 0
 }
 
 function playSynthFallback(ctx, name) {
-  const synthKey = name === 'meowHungry' ? 'meowHungry' : 'meow';
-  const fb = SYNTH[synthKey](ctx, () => { if (activeHandles[name] === fb) delete activeHandles[name]; });
+  const key = name === 'meowHungry' ? 'meowHungry' : 'meow';
+  const fb = SYNTH[key](ctx, () => { if (activeHandles[name] === fb) delete activeHandles[name]; });
   activeHandles[name] = fb;
 }
 
@@ -127,20 +128,30 @@ function playRecordedMeow(ctx, hungry) {
     return true;
   };
   if (tryPlay()) return;
-
   const inFlight = hungry ? [loadAudioFile(HUNGRY_FILE)] : MEOW_FILES.map(loadAudioFile);
-  let settled = false;
-  let cancelled = false;
+  let settled = false, cancelled = false;
   activeHandles[name] = { stop() { cancelled = true; delete activeHandles[name]; } };
+  const timer = setTimeout(() => { if (!settled && !cancelled && soundOn) { settled = true; if (!tryPlay()) playSynthFallback(ctx, name); } }, 40);
+  Promise.race(inFlight).then(() => { if (!settled && !cancelled && soundOn && tryPlay()) { settled = true; clearTimeout(timer); } });
+}
 
-  const timer = setTimeout(() => {
-    if (settled || cancelled || !soundOn) return;
-    settled = true;
-    if (!tryPlay()) playSynthFallback(ctx, name);
-  }, 40);
-
-  Promise.race(inFlight).then(() => {
-    if (!settled && !cancelled && soundOn && tryPlay()) { settled = true; clearTimeout(timer); }
+function playCalling(ctx) {
+  const playFallback = () => {
+    const alt = pickMeowBuffer();
+    if (alt) playSampleBuffer(ctx, 'calling', alt, { peak: 0.36, rate: 0.92, duck: true });
+    else playSynthFallback(ctx, 'calling');
+  };
+  if (buffers[CALLING_FILE] && !failedFiles[CALLING_FILE]) {
+    playSampleBuffer(ctx, 'calling', buffers[CALLING_FILE], { peak: 0.42, fadeIn: 0.12, fadeOut: 0.18, duck: true });
+    return;
+  }
+  if (failedFiles[CALLING_FILE]) { playFallback(); return; }
+  let cancelled = false;
+  activeHandles.calling = { stop() { cancelled = true; delete activeHandles.calling; } };
+  loadAudioFile(CALLING_FILE).then((buf) => {
+    if (cancelled || !soundOn) return;
+    if (buf) playSampleBuffer(ctx, 'calling', buf, { peak: 0.42, fadeIn: 0.12, fadeOut: 0.18, duck: true });
+    else playFallback();
   });
 }
 
@@ -151,7 +162,6 @@ export function play(name) {
     if (!ctx) return;
     if (ctx.state === 'suspended') ctx.resume().catch(() => {});
     if ((name === 'purr' || name === 'calling') && activeHandles[name]) return;
-
     const nowMs = Date.now();
     if (lastPlayedAt[name] && nowMs - lastPlayedAt[name] < (THROTTLE_MS[name] ?? 120)) return;
     lastPlayedAt[name] = nowMs;
@@ -161,21 +171,12 @@ export function play(name) {
       playRecordedMeow(ctx, name === 'meowHungry');
       return;
     }
-    if (name === 'calling') {
-      if (buffers[CALLING_FILE] && !failedFiles[CALLING_FILE]) {
-        playSampleBuffer(ctx, 'calling', buffers[CALLING_FILE], { peak: 0.4, fadeIn: 0.14, fadeOut: 0.2, duck: true });
-        return;
-      }
-      loadAudioFile(CALLING_FILE);
-      playSynthFallback(ctx, 'calling');
-      return;
-    }
+    if (name === 'calling') { playCalling(ctx); return; }
 
     const builder = SYNTH[name];
     if (!builder) return;
     if (activeHandles[name] && (name === 'eat' || name === 'drink' || name === 'scratch')) {
-      activeHandles[name].stop?.();
-      delete activeHandles[name];
+      activeHandles[name].stop?.(); delete activeHandles[name];
     }
     const handle = builder(ctx, () => { if (activeHandles[name] === handle) delete activeHandles[name]; });
     activeHandles[name] = handle;
@@ -185,14 +186,10 @@ export function play(name) {
 export function stop(name) {
   try {
     const h = activeHandles[name];
-    if (h) { delete activeHandles[name]; h.stop?.(); }
+    if (h) { delete activeHandles[name]; delete lastPlayedAt[name]; h.stop?.(); }
     if (name === 'calling') setMusicDucked(false);
   } catch { /* silent */ }
 }
-
 export function stopAll() {
-  try {
-    Object.keys(activeHandles).forEach((k) => { const h = activeHandles[k]; delete activeHandles[k]; h?.stop?.(); });
-    setMusicDucked(false);
-  } catch { /* silent */ }
+  try { Object.keys(activeHandles).forEach((k) => { const h = activeHandles[k]; delete activeHandles[k]; delete lastPlayedAt[k]; h?.stop?.(); }); setMusicDucked(false); } catch { /* silent */ }
 }

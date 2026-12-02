@@ -74,6 +74,8 @@ export default function SterilizationIntroStep({ catName, onContinue }) {
 
     const runPaceLoop = async () => {
       let idx = 0;
+      // Start recorded 'calling' vocalization as soon as pacing begins (lazy-decoded in sfx.js)
+      play('calling');
       try {
         while (runIdRef.current === myRunId) {
           const cat = catRef.current;
@@ -86,8 +88,8 @@ export default function SterilizationIntroStep({ catName, onContinue }) {
           await cat.walkTo(leg.point);
           if (runIdRef.current !== myRunId) break;
 
-          // Play recorded 'calling' sound (with silent meow fallback) at most once per 4-step loop; rolling is silent
-          if (stepInLoop === 0) {
+          // Trigger 'calling' on presenting & meowing (non-overlapping in sfx.js); rolling stays silent
+          if (leg.action === 'presenting' || leg.action === 'meowing') {
             play('calling');
           }
           cat.perform(leg.action, { ms: leg.ms, next: 'idle' });
@@ -133,8 +135,17 @@ export default function SterilizationIntroStep({ catName, onContinue }) {
     }
   }, []);
 
+  const handleRootPointerDown = useCallback((e) => {
+    if (isContinuing) return;
+    if (e.target && typeof e.target.closest === 'function' && e.target.closest('button')) return;
+    play('calling');
+  }, [isContinuing]);
+
   return (
-    <div className="flex-1 flex flex-col justify-between p-3.5 max-w-md mx-auto w-full select-none space-y-3">
+    <div
+      onPointerDown={handleRootPointerDown}
+      className="flex-1 flex flex-col justify-between p-3.5 max-w-md mx-auto w-full select-none space-y-3"
+    >
       {/* Non-interactive Home Room with Restless Pacing & Rolling Kitten */}
       <div
         className="relative z-10 w-full max-w-[260px] mx-auto"
