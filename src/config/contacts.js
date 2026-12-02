@@ -144,6 +144,14 @@ export const CLINICS = [
     hours: ['Mon-Fri: 12:00 PM - 6:00 PM, 7:00 PM - 9:00 PM', 'Sat: 9:00 AM - 1:00 PM, 2:00 PM - 6:00 PM'],
     note: null, openLate: true,
   },
+  {
+    id: 'windsor-island', region: 'island',
+    name: 'Windsor Animal Hospital',
+    address: 'C-G-7, Vantage Desiran, Jalan Seri Tanjung Pinang 1, Seri Tanjung Pinang, 10470 Tanjung Tokong, Pulau Pinang',
+    phones: ['+60 4-899 0055'],
+    hours: ['Mon-Sun: 9:00 AM - 12:00 AM'],
+    note: null, openLate: true,
+  },
   // -------------------------------------------------------------- MAINLAND
   {
     id: 'petwellness', region: 'mainland',
@@ -176,6 +184,14 @@ export const CLINICS = [
     address: '10-G, Jalan Oren, Pusat Perniagaan Oren, 13000 Butterworth',
     phones: ['+60 4-313 2085'],
     hours: ['Mon, Wed-Fri: 10:00 AM - 10:00 PM', 'Tue, Sat-Sun: 10:00 AM - 8:00 PM'],
+    note: null, openLate: true,
+  },
+  {
+    id: 'windsor-mainland', region: 'mainland',
+    name: 'Windsor Animal Clinic Simpang Ampat',
+    address: 'No 1, Ground Floor, Pulau Pinang MY, Taman Idaman, 14100 Simpang Ampat, Pulau Pinang',
+    phones: ['+60 4-506 2238'],
+    hours: ['Mon-Sun: 9:00 AM - 9:00 PM'],
     note: null, openLate: true,
   },
 ];
