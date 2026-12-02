@@ -8,6 +8,7 @@ import CatActor from '../../cat/CatActor.jsx';
 import Particles from '../../components/ui/Particles.jsx';
 import { Card } from '../../components/ui/Card.jsx';
 import { Button } from '../../components/ui/Button.jsx';
+import { DevCredit } from '../../components/ui/DevCredit.jsx';
 import { play } from '../../audio/sfx.js';
 
 const GRADUATION_POINTS = {
@@ -184,6 +185,7 @@ export default function GraduationView({ onOpenGuide, onRequestReset }) {
           {CH7.restart}
         </Button>
         <p className="text-[11px] text-cocoa/70 text-center leading-snug px-1">{CH7.notApproval}</p>
+        <DevCredit />
       </div>
     </div>
   );

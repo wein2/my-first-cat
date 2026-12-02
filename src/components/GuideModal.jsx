@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Modal } from './ui/Modal.jsx';
 import { Card } from './ui/Card.jsx';
+import { DevCredit } from './ui/DevCredit.jsx';
 import { GUIDE, UI, CREDITS } from '../config/content.js';
 import { CONTENT_REVIEW_NOTICE } from '../config/medical.js';
 
@@ -135,6 +136,7 @@ export function GuideModal({ isOpen, onClose }) {
           <p className="text-[11px] text-cocoa/65 text-center italic leading-relaxed">
             {CONTENT_REVIEW_NOTICE}
           </p>
+          <DevCredit />
         </footer>
       </div>
     </Modal>

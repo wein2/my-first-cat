@@ -584,6 +584,10 @@ export const EMERGENCY = {
 
 export const CREDITS = {
   music: null,
+  developedBy: 'Developed by',
+  studio: 'Bubbly Flow Studio',
+  email: 'weishan@bubblyflowstudio.my',
+  emailAriaLabel: 'Email Bubbly Flow Studio',
 };
 
 // TODO(review): Cat Beach Penang adoption event welcome splash copy

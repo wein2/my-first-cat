@@ -7,6 +7,7 @@ import Kitten from '../cat/Kitten.jsx';
 import Particles from '../components/ui/Particles.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Card } from '../components/ui/Card.jsx';
+import { DevCredit } from '../components/ui/DevCredit.jsx';
 import { FeedbackToast } from '../components/ui/FeedbackToast.jsx';
 import { play } from '../audio/sfx.js';
 
@@ -176,6 +177,8 @@ export default function Chapter1Meet() {
           </button>
         </div>
       </div>
+
+      {currentStep === 0 && <DevCredit className="pt-3" />}
 
       {/* Step 1: Name Input Card */}
       {currentStep === 1 && (
